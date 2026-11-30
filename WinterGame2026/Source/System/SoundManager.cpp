@@ -22,13 +22,16 @@ namespace
 	constexpr SoundInfo kSoundInfos[] =
 	{
 		//BGM
-		{ "Data/Sound/BGM/Title.ogg",		100, true,	1 },
-		{ "Data/Sound/BGM/Game.ogg",		100, true,	1 },
-		{ "Data/Sound/BGM/Clear.ogg",		100, true,	1 },
-		{ "Data/Sound/BGM/GameOver.ogg",	100, true,	1 },
+		{ "Data/Sound/BGM/Battle_BGM4.mp3",		100, true,	1 },
+		{ "Data/Sound/Select.mp3",				100, true,	1 },
+		{ "Data/Sound/BGM/Battle_Orchestra.mp3",100, true,	1 },
+		{ "Data/Sound/BGM/Boss_Metal.mp3",		100, true,	1 },
+		{ "Data/Sound/BGM/HipHop.mp3",			100, true,	1 },
+		{ "Data/Sound/BGM/Sad.mp3",				100, true,	1 },
 		//SE
 		{ "Data/Sound/SE/Ok.mp3",			170, false, 1 },
 		{ "Data/Sound/SE/Cursor.mp3",		170, false, 2 },
+		{ "Data/Sound/SE/Pause.mp3",		170, false, 1 },
 		{ "Data/Sound/SE/Dodge.mp3",		170, false, 2 },
 		{ "Data/Sound/SE/JustDodge.mp3",	170, false, 2 },
 		{ "Data/Sound/SE/WitchTimeStart.mp3",170, false, 1 },
@@ -36,6 +39,9 @@ namespace
 		{ "Data/Sound/SE/Hit.mp3",			170, false, 4 },
 		{ "Data/Sound/SE/StrongHit.mp3",	170, false, 4 },
 		{ "Data/Sound/SE/NoHit.mp3",		170, false, 2 },
+		{ "Data/Sound/SE/Swing.mp3",		170, false, 3 },
+		{ "Data/Sound/SE/GateOpen.mp3",		170, false, 1 },
+		{ "Data/Sound/SE/TaskClear.mp3",	170, false, 1 },
 		{ "Data/Sound/SE/Dead.mp3",			170, false, 3 },
 		{ "Data/Sound/SE/Breath.mp3",		170, false, 1 },
 		{ "Data/Sound/SE/Shout.mp3",		170, false, 1 },

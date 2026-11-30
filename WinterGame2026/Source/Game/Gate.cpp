@@ -3,6 +3,7 @@
 #include <algorithm>
 #include "../System/StageCollision.h"
 #include "../Effect/EffectManager.h"
+#include "../System/SoundManager.h"
 #include "TutorialGuide.h"
 
 namespace
@@ -65,6 +66,7 @@ void Gate::Open()
 		EffectManager::Instns().FadeOutEffect(effect);
 	}
 	m_effectHandles.clear();
+	SoundManager::Instance().PlaySE(SoundType::GateOpen);
 	 m_activeNum = 0;
 	 m_isClosed = false;
 }

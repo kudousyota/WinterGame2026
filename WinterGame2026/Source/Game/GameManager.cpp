@@ -6,6 +6,7 @@
 #include "../System/StageCollision.h"
 #include "../System/Timer.h"
 #include "../Effect/EffectManager.h"
+#include "../System/SoundManager.h"
 #include "../Game.h"
 #include "DxLib.h"
 #include <cassert>
@@ -98,6 +99,7 @@ bool GameManager::Update()
 {
 	//タイマーの更新
 	Timer::Instance().Update();
+	UpdateWitchTimeSound();
 
 	//ヒットストップ中はキャラクターを止めてカメラシェイクと歪みの揺らぎだけ動かす
 	if (Timer::Instance().IsHitStop())
@@ -183,6 +185,9 @@ void GameManager::UpdateWorld()
 		//当たった所にヒットのエフェクトを出す//無敵などで受けなかったときは出さない
 		if (event.type == BattleEvent::Type::Hit && event.result != HitResult::Ignored)
 		{
+			//叩き落としととどめと弱点は重い音にして手ごたえを変える
+			const bool isStrong = event.result == HitResult::Knockdown || event.result == HitResult::Killed || event.isWeakPoint;
+			SoundManager::Instance().PlaySE(isStrong ? SoundType::StrongHit : SoundType::Hit);
 			EffectManager::Instns().PlayEffect(EffectType::Hit, event.hitPos, Vector3(), kHitEffectScale);
 			//弱点なら金色の破裂も重ねる//3倍ダメージが入ったとわかるようにする
 			if (event.isWeakPoint)
@@ -193,6 +198,8 @@ void GameManager::UpdateWorld()
 		//ジャスト回避の歪みを始める//連続で成功したら最初から広げ直す
 		if (event.type == BattleEvent::Type::JustDodge)
 		{
+			//成功したら毎回鳴らす//ウィッチタイムに入る音はUpdateWitchTimeSoundが鳴らす
+			SoundManager::Instance().PlaySE(SoundType::JustDodge);
 			m_distortionFrame = 0;
 			//まだウィッチタイムの色になっていなければ、波紋が通ったところから色を変える
 			//ウィッチタイム中にもう一度決めたときは、もう全体が色づいているので広げ直さない
@@ -211,6 +218,20 @@ void GameManager::UpdateWorld()
 	m_bossCutscene.CheckDefeat(*this);
 
 	UpdateCamera();
+}
+
+void GameManager::UpdateWitchTimeSound()
+{
+	const bool isWitchTime = Timer::Instance().IsEnemySlow();
+	if (isWitchTime && !m_isPrevWitchTime)
+	{
+		SoundManager::Instance().PlaySE(SoundType::WitchTimeStart);
+	}
+	else if (!isWitchTime && m_isPrevWitchTime)
+	{
+		SoundManager::Instance().PlaySE(SoundType::WitchTimeEnd);
+	}
+	m_isPrevWitchTime = isWitchTime;
 }
 
 void GameManager::UpdateCamera()

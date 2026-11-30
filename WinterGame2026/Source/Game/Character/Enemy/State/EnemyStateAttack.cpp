@@ -2,6 +2,7 @@
 #include "EnemyStateRetreat.h"
 #include "../../../../DataLoader/DataManager.h"
 #include "../../../../Effect/EffectManager.h"
+#include "../../../../System/SoundManager.h"
 #include <cstdio>
 #include <cmath>
 #include <algorithm>
@@ -130,6 +131,7 @@ void EnemyStateAttack::PlayBreathEffect()
 	rot.x = asinf(m_aimDir.y);
 	rot.y = atan2f(-m_aimDir.x, -m_aimDir.z);
 	m_breathHandle = EffectManager::Instns().PlayEffect(EffectType::AlienBreath, mouthPos, rot, kBreathEffectScale);
+	SoundManager::Instance().PlaySE(SoundType::Breath);
 }
 
 #ifdef _DEBUG

@@ -8,6 +8,7 @@
 #include "GameOverScene.h"
 #include "PauseScene.h"
 #include "../System/Input.h"
+#include "../System/SoundManager.h"
 #include <algorithm>
 #include <vector>
 #include "../DataLoader/DataManager.h"
@@ -63,6 +64,8 @@ void GameScene::Init()
 	//ボスの演出の黒帯や文字//ほかのUIの上に重ねるので最後に足す
 	m_uiManager.Add(std::make_unique<BossCutsceneUI>(m_game));
 	m_uiManager.Init();
+
+	SoundManager::Instance().PlayBGM(SoundType::BgmGame);
 }
 
 void GameScene::Update()
@@ -77,6 +80,7 @@ void GameScene::Update()
 	//勝ち負けが決まった後は切り替えを待つだけなので開かない
 	if (m_gameEndFrame == 0 && Input::Instance().IsTriggered("pause"))
 	{
+		SoundManager::Instance().PlaySE(SoundType::Pause);
 		OpenPauseMenu();
 		return;
 	}

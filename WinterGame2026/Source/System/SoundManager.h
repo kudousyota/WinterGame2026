@@ -7,12 +7,15 @@ enum class SoundType
 	//BGM
 	//一旦使いそうなやつを洗い出す
 	BgmTitle,
+	BgmSelect,
 	BgmGame,
+	BgmBoss,
 	BgmClear,
 	BgmGameOver,
 	//SE
 	Ok,
 	Cursor,
+	Pause,
 	Dodge,
 	JustDodge,
 	WitchTimeStart,
@@ -20,6 +23,9 @@ enum class SoundType
 	Hit,
 	StrongHit,
 	NoHit,
+	Swing,
+	GateOpen,
+	TaskClear,
 	Dead,
 	Breath,
 	Shout,

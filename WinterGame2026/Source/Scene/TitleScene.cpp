@@ -3,6 +3,7 @@
 #include "SceneController.h"
 #include "SelectScene.h"
 #include "../System/Input.h"
+#include "../System/SoundManager.h"
 #include "../Common/FontManager.h"
 #include "../Game.h"
 #include "../Color.h"
@@ -56,6 +57,8 @@ void TitleScene::Init()
 	SetCameraPositionAndTarget_UpVecY(kCameraPos, kCameraTarget);
 	//ライトはカメラの向きから当てる//当てないと神殿の正面が暗くなる
 	SetLightDirection(VNorm(VSub(kCameraTarget, kCameraPos)));
+
+	SoundManager::Instance().PlayBGM(SoundType::BgmTitle);
 }
 
 void TitleScene::Update()
@@ -64,6 +67,7 @@ void TitleScene::Update()
 
 	if (Input::Instance().IsTriggered("ok"))
 	{
+		SoundManager::Instance().PlaySE(SoundType::Ok);
 		m_controller.ChangeScene(std::make_shared<SelectScene>(m_controller));
 	}
 }

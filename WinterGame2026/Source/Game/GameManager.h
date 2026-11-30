@@ -100,6 +100,9 @@ private:
 	//カメラだけ進める//ヒットストップ中もシェイクは動かす
 	//演出用のカメラを使っている間は、そちらのポーズを映す
 	void UpdateCamera();
+	//ウィッチタイムに入った瞬間と終わった瞬間に音を鳴らす
+	//ヒットストップ中に終わることもあるのでヒットストップでも毎フレーム呼ぶ
+	void UpdateWitchTimeSound();
 	//ジャスト回避の輪とウィッチタイムの揺らぎを進めてシェーダーに渡す値を決める
 	//中心はプレイヤーの画面上の位置なのでカメラを動かした後に呼ぶ
 	void UpdateDistortion();
@@ -151,4 +154,6 @@ private:
 	float m_witchOverlayRate = 0.0f;
 	//波紋が通ったところから色を変えている途中か//ウィッチタイムに入るときのジャスト回避だけtrue
 	bool m_isGradeSweeping = false;
+	//前のフレームでウィッチタイム中だったか//入った瞬間と終わった瞬間を見分ける
+	bool m_isPrevWitchTime = false;
 };

@@ -3,6 +3,7 @@
 #include "Character/Enemy/Enemy.h"
 #include "../System/Input.h"
 #include "../System/Timer.h"
+#include "../System/SoundManager.h"
 
 namespace
 {
@@ -66,6 +67,9 @@ void BossCutscene::StartIntro(GameManager& game, const std::shared_ptr<Enemy>& b
 	m_boss = boss;
 	m_isRoarShaken = false;
 	m_totalFrame = 0;
+
+	//ボスが出てきたら曲を切り替える
+	SoundManager::Instance().PlayBGM(SoundType::BgmBoss);
 
 	//ショットはプレイヤーのいる側から撮る//背中から撮ると顔が映らない
 	Vector3 toPlayer = game.GetPlayer().GetPos() - boss->GetPos();

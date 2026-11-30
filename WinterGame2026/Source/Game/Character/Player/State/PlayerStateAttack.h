@@ -57,6 +57,8 @@ private:
 	//ウィケッドウィーブをもう呼び出したか
 	//長押しで止まっている間も呼び出すフレームのままなので、何度も呼び出さないようにする
 	bool m_isWitchHandSummoned = false;
+	//振る音をもう鳴らしたか//落ちる攻撃は攻撃判定が出るフレームで止まるので何度も鳴らさないようにする
+	bool m_isSwingPlayed = false;
 
 	bool m_isAir = false;
 	//地面まで落ちる攻撃(かかと落とし)の途中か。着地したらfalseになる

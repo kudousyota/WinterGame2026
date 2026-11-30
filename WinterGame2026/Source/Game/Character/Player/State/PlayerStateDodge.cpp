@@ -2,6 +2,7 @@
 #include "PlayerStateIdle.h"
 #include "PlayerStateWalk.h"
 #include "../../../../DataLoader/DataManager.h"
+#include "../../../../System/SoundManager.h"
 
 //回避の長さや速さはPlayerParam.csvに書く
 
@@ -24,6 +25,8 @@ void PlayerStateDodge::Enter()
 	m_player.SetInvincible(true);
 	//回避の出始めはジャスト回避を受け付ける
 	m_player.SetJustDodgeWindow(true);
+
+	SoundManager::Instance().PlaySE(SoundType::Dodge);
 }
 
 void PlayerStateDodge::Update()

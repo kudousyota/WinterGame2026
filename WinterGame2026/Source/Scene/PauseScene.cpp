@@ -5,6 +5,7 @@
 #include "SelectScene.h"
 #include "GameScene.h"
 #include "../System/Input.h"
+#include "../System/SoundManager.h"
 #include "../Common/FontManager.h"
 #include "../Game.h"
 #include "../Color.h"
@@ -76,10 +77,12 @@ void PauseScene::MoveCursor(int dir)
 	const int itemNum = static_cast<int>(m_items.size());
 	//-1のあまりが-1になるので、項目の数を足してからあまりを取る
 	m_cursor = (m_cursor + dir + itemNum) % itemNum;
+	SoundManager::Instance().PlaySE(SoundType::Cursor);
 }
 
 void PauseScene::Decide()
 {
+	SoundManager::Instance().PlaySE(SoundType::Ok);
 	switch (m_items[m_cursor].action)
 	{
 	case Action::Resume:

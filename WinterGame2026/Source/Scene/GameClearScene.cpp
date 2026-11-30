@@ -3,6 +3,7 @@
 #include "SceneController.h"
 #include "TitleScene.h"
 #include "../System/Input.h"
+#include "../System/SoundManager.h"
 #include "../Common/FontManager.h"
 #include "../Game.h"
 #include "../Color.h"
@@ -29,6 +30,7 @@ GameClearScene::GameClearScene(SceneController& controller) :
 void GameClearScene::Init()
 {
 	m_frameCount = 0;
+	SoundManager::Instance().PlayBGM(SoundType::BgmClear);
 }
 
 void GameClearScene::Update()
@@ -37,6 +39,7 @@ void GameClearScene::Update()
 
 	if (Input::Instance().IsTriggered("ok"))
 	{
+		SoundManager::Instance().PlaySE(SoundType::Ok);
 		m_controller.ChangeScene(std::make_shared<TitleScene>(m_controller));
 	}
 }

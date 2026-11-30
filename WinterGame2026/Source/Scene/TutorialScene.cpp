@@ -7,6 +7,7 @@
 #include "SceneController.h"
 #include "PauseScene.h"
 #include "../System/Input.h"
+#include "../System/SoundManager.h"
 #include "../UI/TutorialTaskUI.h"
 #include "../UI/PlayerHPUI.h"
 #include <string>
@@ -70,6 +71,9 @@ void TutorialScene::Init()
 	//HPバー//プレイヤーはm_game.Initで作られるのでその後に渡す
 	m_uiManager.Add(std::make_unique<PlayerHPUI>(m_game.GetPlayer()));
 	m_uiManager.Init();
+
+	//チュートリアルも戦うので本編と同じ曲にする
+	SoundManager::Instance().PlayBGM(SoundType::BgmGame);
 }
 
 void TutorialScene::Update()
@@ -83,6 +87,7 @@ void TutorialScene::Update()
 	//ポーズはゲームを進める前に見る//積んだメニューが閉じるまでこのシーンは更新されない
 	if (Input::Instance().IsTriggered("pause"))
 	{
+		SoundManager::Instance().PlaySE(SoundType::Pause);
 		OpenPauseMenu();
 		return;
 	}

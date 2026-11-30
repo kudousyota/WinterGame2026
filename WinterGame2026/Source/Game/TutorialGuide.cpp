@@ -1,6 +1,7 @@
 ﻿#include "TutorialGuide.h"
 #include <iterator>
 #include <algorithm>
+#include "../System/SoundManager.h"
 namespace
 {
 	//敵を出す位置//部屋の真ん中から少し奥
@@ -54,6 +55,7 @@ void TutorialGuide::Update(const TutorialInfo& info)
 	if (m_count >= step->requiredCount)
 	{
 		m_clearWaitFrame = kClearWaitFrame;
+		SoundManager::Instance().PlaySE(SoundType::TaskClear);
 	}
 }
 

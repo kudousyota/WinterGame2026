@@ -5,6 +5,7 @@
 #include "../../../../System/Input.h"
 #include "../../../../DataLoader/DataManager.h"
 #include "../../../../Effect/EffectManager.h"
+#include "../../../../System/SoundManager.h"
 #include "../../../WickedWeave.h"
 #include <algorithm>
 
@@ -198,6 +199,13 @@ void PlayerStateAttack::Update()
 	{
 		ChangeToGroundState();
 		return;
+	}
+
+	//攻撃判定が出た瞬間に振る音を鳴らす//落ちる攻撃は落ち始めに鳴る
+	if (!m_isSwingPlayed && m_frame >= m_info.hitStartFrame)
+	{
+		SoundManager::Instance().PlaySE(SoundType::Swing);
+		m_isSwingPlayed = true;
 	}
 
 	//地面まで落ちる攻撃は攻撃判定が出るフレームで止めて着地するまで落ち続ける

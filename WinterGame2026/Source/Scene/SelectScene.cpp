@@ -6,6 +6,7 @@
 #include "GameScene.h"
 #include "TutorialScene.h"
 #include "../System/Input.h"
+#include "../System/SoundManager.h"
 #include "../Common/FontManager.h"
 #include "../Game.h"
 #include "PauseScene.h"
@@ -66,6 +67,8 @@ void SelectScene::Init()
 	m_cursor = static_cast<int>(Item::Stage1);
 	m_shakeFrame = 0;
 	m_cursorUI.Init();
+
+	SoundManager::Instance().PlayBGM(SoundType::BgmSelect);
 }
 
 void SelectScene::Update()
@@ -109,6 +112,7 @@ void SelectScene::MoveCursor(int dir)
 	m_shakeFrame = 0;
 	//-1%3が-1の項目の数を足してからあまりを取る
 	m_cursor = (m_cursor + dir + kItemNum) % kItemNum;
+	SoundManager::Instance().PlaySE(SoundType::Cursor);
 }
 
 void SelectScene::Decide()
@@ -120,6 +124,7 @@ void SelectScene::Decide()
 		m_shakeFrame = kShakeFrame;
 		return;
 	}
+	SoundManager::Instance().PlaySE(SoundType::Ok);
 
 	switch (static_cast<Item>(m_cursor))
 	{
