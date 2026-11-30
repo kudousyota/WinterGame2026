@@ -1,0 +1,28 @@
+素材の出典（Audiostock https://audiostock.jp/audio/番号）
+ファイル名を変えたので、元の作品番号をここに残しておく
+
+[SE]
+SE/Cursor.mp3          No.868124   しっくりくるゲーム操作音01カーソル移動
+SE/Ok.mp3              No.867593   しっくりくるゲーム操作音01_決定
+SE/Dodge.mp3           No.144726   ヒュッ(避ける/回避/ミス)
+SE/WitchTimeStart.mp3  No.1460004  暗黒魔法・スローモーション・発動01
+SE/WitchTimeEnd.mp3    No.1460008  暗黒魔法・スローモーション・終了
+SE/Hit.mp3             No.1069489  スバンッ!格闘系打撃音☆パンチ/キック
+SE/Hit_2.mp3           No.1069395  バスンッ!格闘系打撃音☆パンチ/キック
+SE/Hit_3.mp3           No.1069401  ブァシッ!格闘系打撃音☆パンチ/キック
+SE/Hit_4.mp3           No.1668841  打撃 パンチ09-2(高)
+SE/StrongHit.mp3       No.1654052  ドゴッ！重く響く強烈な打撃ヒット音
+SE/StrongHit_2.mp3     No.1513413  カッコイイ重い打撃音
+SE/Breath.mp3          No.1634284  炎のブレス02
+SE/Swing.mp3           No.1165514  ブン/振る/投げる/斬る/風/風切り音
+SE/Pause.mp3           No.1073030  ポーズ画面を開く音
+SE/TaskClear.mp3       No.910645   しっくりくるゲーム操作音48達成
+SE/GateOpen.mp3        No.1737471  パキャンッ！砕け散る魔法結界の破壊音
+
+[BGM]
+BGM/Battle_Orchestra.mp3  No.133853   ゲーム向け勇ましい戦闘曲オーケストラ系
+BGM/Battle_BGM4.mp3       No.58112    映画・ゲーム用バトルBGM4
+BGM/Battle_Guitar.mp3     No.145978   ゲーム用BGM 激しめのギターインスト
+BGM/Boss_Metal.mp3        No.1695763  決戦のリング！熱い拳の重厚メタル
+BGM/Sad.mp3               No.1682256  仲間の死/追悼/悲しみのBGM
+BGM/HipHop.mp3            No.1659742  企業VP お洒落でかっこいいヒップホップ
