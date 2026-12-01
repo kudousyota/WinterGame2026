@@ -60,7 +60,7 @@ void Player::Init()
 	MV1SetPosition(m_modelHandle, m_pos);
 	//向きもすぐ反映する
 	MV1SetRotationXYZ(m_modelHandle, VGet(0.0f, m_angle, 0.0f));
-	//マントの骨を探して、揺れを最初の状態にする
+	//マントの骨を探して揺れを最初の状態にする
 	m_cape.Init(m_modelHandle, m_pos);
 
 	//やり直したときに前のウィケッドウィーブが残らないようにする
@@ -93,7 +93,7 @@ void Player::Update()
 	}
 
 	//操作を止めている間は、ステートが見る前にボタンの先行入力を捨てる
-	//捨てずに残すと、演出を飛ばしたボタンや演出中に押したボタンで、戻った瞬間に技が出てしまう
+	//捨てずに残すと、演出を飛ばしたボタンや演出中に押したボタンで戻った瞬間に技が出てしまう
 	if (m_isInputLocked)
 	{
 		auto& input = Input::Instance();

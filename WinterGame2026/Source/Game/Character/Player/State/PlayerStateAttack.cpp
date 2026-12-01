@@ -396,6 +396,8 @@ void PlayerStateAttack::SummonWitchHand()
 	//足技とは別の番号にして、足技が当たった相手にも当たるようにする
 	const auto& info = DataManager::GetInstance().GetAttackTable().GetInfo(type);
 	m_player.AddWickedWeave(std::make_unique<WickedWeave>(info, m_player.IssueAttackId(), param));
+	//呼び出した瞬間に鳴らす
+	SoundManager::Instance().PlaySE(SoundType::WickedWeave);
 }
 
 void PlayerStateAttack::UpdateMove()

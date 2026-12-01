@@ -30,6 +30,7 @@ enum class SoundType
 	Breath,
 	Shout,
 	Landing,
+	WickedWeave,
 	Max
 
 };
