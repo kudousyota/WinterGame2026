@@ -143,6 +143,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BattleRank.cpp" />
     <ClCompile Include="Source\System\SoundManager.cpp" />
     <ClCompile Include="Source\Scene\PauseScene.cpp" />
     <ClCompile Include="Source\Scene\SelectScene.cpp" />
@@ -233,6 +234,7 @@
     <ClCompile Include="Source\UI\WitchTimeNeedleUI.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BattleRank.h" />
     <ClInclude Include="Source\System\SoundManager.h" />
     <ClInclude Include="Source\Scene\PauseScene.h" />
     <ClInclude Include="Source\Scene\SelectScene.h" />
