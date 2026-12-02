@@ -13,7 +13,7 @@ namespace
 	constexpr float kWaveHeight = 60.0f;
 
 	//エフェクト
-	//リングはEffekseerで半径1に作ってあるので、横の拡大率=今の半径になる
+	//リングはEffekseerで半径1に作ってあるから横の拡大率=今の半径になる
 	//壁の高さの拡大率
 	constexpr float kEffectHeightScale = 100.0f;
 	//最大の半径に対してこの割合まで広がったら薄くし始める

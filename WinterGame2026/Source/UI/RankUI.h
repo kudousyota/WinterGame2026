@@ -14,6 +14,10 @@ public:
 	void Draw()override;
 
 private:
+	//文字を描いた画像を作る//作った画像のハンドルを返す
+	//メンバ変数を触らないのでstatic
+	static int CreateRankTex(const char* text, unsigned int color);
+
 	//表示するランク//所有しない//読むだけなのでconst
 	const BattleRank* m_pRank = nullptr;
 	//ランクごとの器の画像//暗い文字//まだ溜まっていない部分を見せる

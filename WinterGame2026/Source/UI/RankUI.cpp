@@ -30,21 +30,21 @@ namespace
 	constexpr unsigned int kBackColor = 0x303030;
 	//中身の文字の色//D C B A S SSの順//上のランクほど派手にする
 	constexpr unsigned int kFillColors[] = { Color::kLightGray, Color::kCyan, Color::kGreen, Color::kPurple, Color::kGold, Color::kRed };
+}
 
-	//文字を描いた画像を作る//作った画像のハンドルを返す
-	int CreateRankTex(const char* text, unsigned int color)
-	{
-		//画面とは別の透明なキャンバスを作る
-		const int handle = MakeScreen(kTexW, kTexH, true);
-		//これから描くものは画面ではなくキャンバスに描く
-		SetDrawScreen(handle);
-		ClearDrawScreen();
-		//キャンバスの真ん中に文字を描く
-		FontManager::Instance().DrawCenteredText(kTexW / 2, kTexH / 2, text, color, kFontSize, Color::kBlack);
-		//描画先を画面に戻す
-		SetDrawScreen(DX_SCREEN_BACK);
-		return handle;
-	}
+//文字を描いた画像を作る//作った画像のハンドルを返す
+int RankUI::CreateRankTex(const char* text, unsigned int color)
+{
+	//画面とは別の透明なキャンバスを作る
+	const int handle = MakeScreen(kTexW, kTexH, true);
+	//これから描くものは画面ではなくキャンバスに描く
+	SetDrawScreen(handle);
+	ClearDrawScreen();
+	//キャンバスの真ん中に文字を描く
+	FontManager::Instance().DrawCenteredText(kTexW / 2, kTexH / 2, text, color, kFontSize, Color::kBlack);
+	//描画先を画面に戻す
+	SetDrawScreen(DX_SCREEN_BACK);
+	return handle;
 }
 
 RankUI::RankUI(const BattleRank& rank)

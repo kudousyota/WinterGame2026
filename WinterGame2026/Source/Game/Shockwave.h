@@ -2,8 +2,6 @@
 #include "../System/Projectile.h"
 #include "../DataLoader/AttackData.h"
 
-//足元から広がるリング状の衝撃波
-//一度当たったら判定は止めるが、見た目は最後まで広がる
 class Shockwave : public Projectile
 {
 public:
