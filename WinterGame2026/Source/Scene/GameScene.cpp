@@ -17,6 +17,7 @@
 #include "../UI/EnemyHPUI.h"
 #include "../UI/BossHPUI.h"
 #include "../UI/BossCutsceneUI.h"
+#include "../UI/RankUI.h"
 
 namespace
 {
@@ -61,6 +62,8 @@ void GameScene::Init()
 	m_uiManager.Add(std::make_unique<EnemyHPUI>(m_game));
 	//ボスのHPバー//画面の下の真ん中//ボスはBossCutsceneに聞く
 	m_uiManager.Add(std::make_unique<BossHPUI>(m_game));
+	//戦闘の評価ランク//画面の右
+	m_uiManager.Add(std::make_unique<RankUI>(m_game.GetBattleRank()));
 	//ボスの演出の黒帯や文字//ほかのUIの上に重ねるので最後に足す
 	m_uiManager.Add(std::make_unique<BossCutsceneUI>(m_game));
 	m_uiManager.Init();

@@ -176,7 +176,9 @@ void GameManager::UpdateWorld()
 
 	//カメラの揺れはカメラを動かす前に頼む
 	//シーンが受け取らなかったフレームの分も消さずに足していく
-	for (const BattleEvent& event : m_battle.TakeEvents())
+	//このフレームの分だけをランクにも渡すので、一度ローカルで受け取る
+	const std::vector<BattleEvent> events = m_battle.TakeEvents();
+	for (const BattleEvent& event : events)
 	{
 		if (event.type == BattleEvent::Type::Hit && event.shakeFrame > 0)
 		{
@@ -212,6 +214,11 @@ void GameManager::UpdateWorld()
 		}
 		m_battleEvents.push_back(event);
 	}
+
+	//m_battleEventsはシーンが受け取るまで残るので、このフレームの分だけ渡す
+	m_rank.Consume(events);
+	//ヒットストップ中はここまで来ないので、止まっている間はランクも減らない
+	m_rank.Update();
 
 	//とどめが入ったフレームのうちに撃破の演出を始める
 	//次のフレームまで待つと、とどめのヒットストップが終わってからもう一度止まってしまう

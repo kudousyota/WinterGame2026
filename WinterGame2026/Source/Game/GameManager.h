@@ -12,6 +12,7 @@
 #include "../System/CollisionManager.h"
 #include "../System/ProjectileManager.h"
 #include "../System/BattleSystem.h"
+#include "../System/BattleRank.h"
 #include "../System/LockOnManager.h"
 #include "../System/DebugTool.h"
 #include "../Effect/ScreenDistortion.h"
@@ -67,6 +68,8 @@ public:
 	bool IsBossCutscenePlaying()const { return m_bossCutscene.IsPlaying(); }
 	//UI用//演出がどこまで進んだか
 	const BossCutscene& GetBossCutscene()const { return m_bossCutscene; }
+	//UI用//戦闘の評価ランク
+	const BattleRank& GetBattleRank()const { return m_rank; }
 
 	//戦闘中だけゲートを閉じる
 	void UpdateGate(bool shouldClose, const std::vector<SpawnTable::GateInfo>& gates);
@@ -131,6 +134,8 @@ private:
 	//m_collisionとm_projectilesを借りるので、その2つより後に書く
 	//メンバは書いた順に作られる
 	BattleSystem m_battle;
+	//戦闘の評価ランク//m_battleのイベントから点数を数える
+	BattleRank m_rank;
 	//ロックオン
 	LockOnManager m_lockOn;
 	//敵の持ち主はここだけ

@@ -15,27 +15,24 @@ public:
 		SS,
 		Max
 	};
-	//毎フレーム
+
+	//このフレームの戦闘イベントから点数を足したり減らしたりする
+	//同じイベントを2回渡さないように、TakeEventsで受け取ったばかりの分だけ渡す
+	void Consume(const std::vector<BattleEvent>& events);
+	//毎フレーム//しばらく点が入らなければ点数を減らす
 	void Update();
-	
-	//このフレームの戦闘から点数を足したり引いたりする
-	void Consume(const std::vector<BattleSystem>& battles);
 
-	Rank GetRank()const { return m_rank; }
-	//今のランクの中での割合
-	float GetGaugeRate()const { return m_gauge; }
-
+	//点数からランクを出す
+	Rank GetRank()const;
+	//今のランクの区間の中でどこまで進んだか//0から1
+	float GetGaugeRate()const;
 
 private:
-	//点数を足す
+	//点数を足して、減り始めるまでの猶予を最初からにする
 	void AddPoint(float point);
-	//被弾したときにランクを下げる
-	void Penalty();
 
-	float m_point = 0.0f;
-	Rank m_rank = Rank::D;
-	float m_gauge = 0.0f;
-	//最後に点がはいってからのフレーム
-	int m_lastFrame = 0;
+	//今の合計点
+	float m_score = 0.0f;
+	//最後に点が入ってからのフレーム
+	int m_idleFrame = 0;
 };
-
