@@ -219,6 +219,9 @@ void GameManager::UpdateWorld()
 	m_rank.Consume(events);
 	//ヒットストップ中はここまで来ないので、止まっている間はランクも減らない
 	m_rank.Update();
+	//記録もランクと同じイベントから数える//一番高いランクを覚えるのでランクを更新した後に呼ぶ
+	m_score.Consume(events);
+	m_score.Update(m_rank.GetRank());
 
 	//とどめが入ったフレームのうちに撃破の演出を始める
 	//次のフレームまで待つと、とどめのヒットストップが終わってからもう一度止まってしまう

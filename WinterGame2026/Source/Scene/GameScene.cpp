@@ -181,7 +181,8 @@ void GameScene::CheckGameEnd()
 	}
 	else
 	{
-		m_controller.ChangeScene(std::make_shared<GameClearScene>(m_controller));
+		//GameManagerが数えた記録をクリア画面に渡す//このシーンは切り替えで消えるので、記録はコピーして渡す
+		m_controller.ChangeScene(std::make_shared<GameClearScene>(m_controller, m_game.GetClearResult()));
 	}
 }
 

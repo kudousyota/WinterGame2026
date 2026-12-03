@@ -13,6 +13,7 @@
 #include "../System/ProjectileManager.h"
 #include "../System/BattleSystem.h"
 #include "../System/BattleRank.h"
+#include "../System/Score.h"
 #include "../System/LockOnManager.h"
 #include "../System/DebugTool.h"
 #include "../Effect/ScreenDistortion.h"
@@ -70,6 +71,8 @@ public:
 	const BossCutscene& GetBossCutscene()const { return m_bossCutscene; }
 	//UI用//戦闘の評価ランク
 	const BattleRank& GetBattleRank()const { return m_rank; }
+	//クリア画面に渡す今までの記録
+	ClearResult GetClearResult()const { return m_score.MakeResult(); }
 
 	//戦闘中だけゲートを閉じる
 	void UpdateGate(bool shouldClose, const std::vector<SpawnTable::GateInfo>& gates);
@@ -136,6 +139,8 @@ private:
 	BattleSystem m_battle;
 	//戦闘の評価ランク//m_battleのイベントから点数を数える
 	BattleRank m_rank;
+	//クリア画面に出す記録//m_battleのイベントとm_rankのランクから数える
+	Score m_score;
 	//ロックオン
 	LockOnManager m_lockOn;
 	//敵の持ち主はここだけ
