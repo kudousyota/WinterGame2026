@@ -5,12 +5,12 @@
 struct ClearResult
 {
 	//ゲームクリアするまでにかかった時間
-	int time;
+	int time = 0;
 	//クリアするまでに一番高かったコンボランク
 	BattleRank::Rank maxComboRank = BattleRank::Rank::D;
 	//被弾した回数
-	int damageCount;
+	int damageCount = 0;
 	//ジャスト回避した回数
-	int justDodgeCount;
+	int justDodgeCount = 0;
 
 };

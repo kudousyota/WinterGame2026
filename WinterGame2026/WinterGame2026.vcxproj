@@ -192,6 +192,7 @@
     <ClCompile Include="Source\System\Animation.cpp" />
     <ClCompile Include="Source\Game\Camera.cpp" />
     <ClCompile Include="Source\Game\EventCamera.cpp" />
+    <ClCompile Include="Source\Game\CameraSetting.cpp" />
     <ClCompile Include="Source\Game\BossCutscene.cpp" />
     <ClCompile Include="Source\Game\Stage.cpp" />
     <ClCompile Include="Source\Common\Model.cpp" />
@@ -229,6 +230,7 @@
     <ClCompile Include="Source\UI\BossHPUI.cpp" />
     <ClCompile Include="Source\UI\HPGauge.cpp" />
     <ClCompile Include="Source\UI\MenuCursorUI.cpp" />
+    <ClCompile Include="Source\UI\BlinkTextUI.cpp" />
     <ClCompile Include="Source\UI\PlayerHPUI.cpp" />
     <ClCompile Include="Source\UI\RankUI.cpp" />
     <ClCompile Include="Source\UI\TutorialTaskUI.cpp" />
@@ -283,6 +285,7 @@
     <ClInclude Include="Source\Game\Camera.h" />
     <ClInclude Include="Source\Game\CameraPose.h" />
     <ClInclude Include="Source\Game\EventCamera.h" />
+    <ClInclude Include="Source\Game\CameraSetting.h" />
     <ClInclude Include="Source\Game\BossCutscene.h" />
     <ClInclude Include="Source\Game\Stage.h" />
     <ClInclude Include="Source\Common\Model.h" />
@@ -330,6 +333,7 @@
     <ClInclude Include="Source\UI\BossHPUI.h" />
     <ClInclude Include="Source\UI\HPGauge.h" />
     <ClInclude Include="Source\UI\MenuCursorUI.h" />
+    <ClInclude Include="Source\UI\BlinkTextUI.h" />
     <ClInclude Include="Source\UI\PlayerHPUI.h" />
     <ClInclude Include="Source\UI\RankUI.h" />
     <ClInclude Include="Source\UI\TutorialTaskUI.h" />

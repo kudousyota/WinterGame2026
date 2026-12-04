@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Scene.h"
+#include "../UI/BlinkTextUI.h"
 
 class GameOverScene : public Scene
 {
@@ -11,6 +12,6 @@ public:
 	void Draw() override;
 
 private:
-	//案内文の点滅に使うフレーム数
-	int m_frameCount = 0;
+	//点滅する案内文
+	BlinkTextUI m_guide;
 };

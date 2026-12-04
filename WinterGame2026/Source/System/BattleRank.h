@@ -16,6 +16,9 @@ public:
 		Max
 	};
 
+	//ランクを画面に出す文字にする//例 Rank::SSなら"SS"
+	static const char* ToText(Rank rank);
+
 	//このフレームの戦闘イベントから点数を足したり減らしたりする
 	//同じイベントを2回渡さないように、TakeEventsで受け取ったばかりの分だけ渡す
 	void Consume(const std::vector<BattleEvent>& events);

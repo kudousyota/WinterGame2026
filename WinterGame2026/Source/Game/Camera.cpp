@@ -2,18 +2,13 @@
 #include <cmath>
 #include <algorithm>
 #include "DxLib.h"
+#include "CameraSetting.h"
 #include "../System/StageCollision.h"
 #include "../System/Input.h"
 #include "../Math/MathUtil.h"
 
 namespace
 {
-	//視野角
-	constexpr float kFov = DX_PI_F / 3.0f;
-	//映る一番近い距離と遠い距離ステージの端から端まで映るようにする
-	constexpr float kNear = 20.0f;
-	constexpr float kFar = 20000.0f;
-
 	//注視点からカメラまでの距離
 	constexpr float kDistance = 500.0f;
 	//注視点が追いかける速さ(0～1) 
@@ -91,8 +86,7 @@ namespace
 
 void Camera::Init(const Vector3& focusPos, const Vector3& forward)
 {
-	SetupCamera_Perspective(kFov);
-	SetCameraNearFar(kNear, kFar);
+	CameraSetting::SetupProjection();
 
 	//プレイヤーの正面の向きから角度を出す(プレイヤーのm_angleはモデル用に180度ずれているので使わない)
 	m_yaw = atan2f(forward.x, forward.z);

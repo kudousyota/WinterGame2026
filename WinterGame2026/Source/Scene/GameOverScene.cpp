@@ -14,12 +14,12 @@ namespace
 	constexpr int kTitleFontSize = 80;
 	//案内文の文字の大きさ
 	constexpr int kGuideFontSize = 32;
+	//見出しも案内文も画面の横の真ん中に置く
+	constexpr int kCenterX = Game::kScreenWidth / 2;
 	//見出しの中心の高さ
 	constexpr int kTitlePosY = 280;
 	//案内文の中心の高さ
 	constexpr int kGuidePosY = 500;
-	//案内文の点滅の周期
-	constexpr int kBlinkInterval = 60;
 }
 
 GameOverScene::GameOverScene(SceneController& controller) :
@@ -29,15 +29,17 @@ GameOverScene::GameOverScene(SceneController& controller) :
 
 void GameOverScene::Init()
 {
-	m_frameCount = 0;
+	m_guide.Setup(kCenterX, kGuidePosY, "PRESS ENTER TO TITLE", Color::kWhite, kGuideFontSize);
+	m_guide.Init();
 	SoundManager::Instance().PlayBGM(SoundType::BgmGameOver);
 }
 
 void GameOverScene::Update()
 {
-	m_frameCount++;
+	auto& input = Input::Instance();
+	m_guide.Update(input);
 
-	if (Input::Instance().IsTriggered("ok"))
+	if (input.IsTriggered("ok"))
 	{
 		SoundManager::Instance().PlaySE(SoundType::Ok);
 		m_controller.ChangeScene(std::make_shared<TitleScene>(m_controller));
@@ -46,15 +48,9 @@ void GameOverScene::Update()
 
 void GameOverScene::Draw()
 {
-	auto& font = FontManager::Instance();
-	int centerX = Game::kScreenWidth / 2;
-
 	//見出し
-	font.DrawCenteredText(centerX, kTitlePosY, "GAME OVER", Color::kRed, kTitleFontSize, Color::kBlack);
+	FontManager::Instance().DrawCenteredText(kCenterX, kTitlePosY, "GAME OVER", Color::kRed, kTitleFontSize, Color::kBlack);
 
 	//案内文
-	if (m_frameCount % kBlinkInterval < kBlinkInterval / 2)
-	{
-		font.DrawCenteredText(centerX, kGuidePosY, "PRESS ENTER TO TITLE", Color::kWhite, kGuideFontSize, Color::kBlack);
-	}
+	m_guide.Draw();
 }

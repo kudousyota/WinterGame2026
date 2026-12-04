@@ -7,6 +7,7 @@
 #include "../Common/FontManager.h"
 #include "../Common/Model.h"
 #include "../System/Application.h"
+#include "../Game/CameraSetting.h"
 #include "../Color.h"
 
 namespace
@@ -27,11 +28,6 @@ namespace
 
 	//選んでいる項目の拡大率
 	constexpr float kSelectedScale = 1.2f;
-
-	//背景のカメラ//画角と映る距離は本編のCameraと同じにする
-	constexpr float kFov = DX_PI_F / 3.0f;
-	constexpr float kNear = 20.0f;
-	constexpr float kFar = 20000.0f;
 
 	//メニュー1項目ぶんの演出
 	struct MenuPose
@@ -98,12 +94,11 @@ void TitleScene::Init()
 	//最初から行き先にいる状態で始めて、開いた瞬間に画面が動かないようにする
 	m_camera.Start(pose.shot.pose, pose.shot);
 
-	//本編ではCamera::Initがやっていることをここでする
-	SetupCamera_Perspective(kFov);
-	SetCameraNearFar(kNear, kFar);
-	SetCameraPositionAndTarget_UpVecY(pose.shot.pose.pos, pose.shot.pose.target);
+	//画角と映る距離は本編のCameraと同じ設定を使う
+	CameraSetting::SetupProjection();
+	CameraSetting::ApplyPose(pose.shot.pose);
 	//ライトはカメラの向きから当てる//当てないと神殿の正面が暗くなる
-	SetLightDirection(VNorm(VSub(pose.shot.pose.target, pose.shot.pose.pos)));
+	CameraSetting::SetLightFromPose(pose.shot.pose);
 
 	SoundManager::Instance().PlayBGM(SoundType::BgmTitle);
 }
@@ -118,8 +113,7 @@ void TitleScene::Update()
 
 	//カメラを今のショットへ寄せて反映する//反映はDrawではなくここでする
 	m_camera.Update();
-	const CameraPose& camPose = m_camera.GetPose();
-	SetCameraPositionAndTarget_UpVecY(camPose.pos, camPose.target);
+	CameraSetting::ApplyPose(m_camera.GetPose());
 
 	//決定を先に見る//画面で見ていた項目が選ばれるようにする
 	if (input.IsTriggered("ok"))

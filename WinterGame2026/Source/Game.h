@@ -7,4 +7,7 @@ namespace Game
 	constexpr int kScreenWidth = 1280;
 	constexpr int kScreenHeight = 720;
 	constexpr int kColorBitNum = 32;
+
+	//1秒のフレーム数//ゲームは60fpsで動かす
+	constexpr int kFps = 60;
 }

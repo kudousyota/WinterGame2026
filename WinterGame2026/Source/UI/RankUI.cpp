@@ -20,8 +20,6 @@ namespace
 	constexpr int kGaugeHeight = 8;
 	constexpr int kGaugeOffsetY = 60;
 
-	//ランクごとに出す文字//D C B A S SSの順
-	constexpr const char* kRankTexts[] = { "D", "C", "B", "A", "S", "SS" };
 	//文字を描く画像の大きさ//一番幅の広いSSが入るようにして全ランク同じにする
 	constexpr int kTexW = 200;
 	constexpr int kTexH = 100;
@@ -71,13 +69,14 @@ void RankUI::Init()
 	m_y = kBaseY;
 	m_isVisible = true;
 
-	//ランクごとに同じ文字を色違いで2枚作る//kRankTextsと画像の配列は同じ順番に並んでいる
+	//ランクごとに同じ文字を色違いで2枚作る//画像の配列はランクと同じ順番に並んでいる
 	for (int i = 0; i < static_cast<int>(m_fillHandles.size()); i++)
 	{
+		const char* text = BattleRank::ToText(static_cast<BattleRank::Rank>(i));
 		//器//どのランクも同じ暗い色
-		m_backHandles[i] = CreateRankTex(kRankTexts[i], kBackColor);
+		m_backHandles[i] = CreateRankTex(text, kBackColor);
 		//中身//ランクごとの色
-		m_fillHandles[i] = CreateRankTex(kRankTexts[i], kFillColors[i]);
+		m_fillHandles[i] = CreateRankTex(text, kFillColors[i]);
 	}
 }
 

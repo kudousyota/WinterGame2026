@@ -11,6 +11,10 @@ namespace
 	//点数の上限
 	constexpr float kMaxScore = kRankScores[std::size(kRankScores) - 1];
 
+	//ランクごとに出す文字//D C B A S SSの順
+	constexpr const char* kRankTexts[] = { "D", "C", "B", "A", "S", "SS" };
+	static_assert(std::size(kRankTexts) == static_cast<size_t>(BattleRank::Rank::Max), "ランクの数と文字の表が合っていない");
+
 	//1回当てたときの点数
 	constexpr float kHitPoint = 10.0f;
 	//ジャスト回避の点数
@@ -21,6 +25,11 @@ namespace
 	constexpr int kGraceFrame = 90;
 	//猶予が切れてから1フレームに減る点数
 	constexpr float kDecayPerFrame = 2.0f;
+}
+
+const char* BattleRank::ToText(Rank rank)
+{
+	return kRankTexts[static_cast<int>(rank)];
 }
 
 void BattleRank::Consume(const std::vector<BattleEvent>& events)
