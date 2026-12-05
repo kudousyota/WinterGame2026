@@ -33,6 +33,10 @@ enum class EffectType
 	EnemySpawn,
 	//ジャスト回避が決まったときの光//白い光と輪が広がって星が飛び散る
 	JustDodge,
+	//ゲームオーバーに切り替わる前の赤い花びら//渦を巻いて画面を埋めてから消える
+	GameOverPetals,
+	//ゲームオーバー画面の深海の背景//光の筋と泡が出続けるので止めるまで残る
+	GameOverAbyss,
 	Max
 };
 class Effect;
@@ -49,6 +53,9 @@ public:
 	//rotは各軸の回転(ラジアン。xが上下の傾き、yが水平の向き)
 	//scaleは拡大率(1単位=1cmなのでEffekseer側の大きさに合わせて拡大する)
 	int PlayEffect(EffectType type, const Vector3& pos, const Vector3& rot = Vector3(), float scale = 20.0f);
+	//カメラの正面のdistanceだけ離れたところに、カメラのほうへ向けてエフェクトを出す
+	//画面全体を覆う演出用//Effekseerで-Z方向を奥として作ったエフェクトに使う
+	int PlayEffectInFrontOfCamera(EffectType type, const Vector3& cameraPos, const Vector3& cameraTarget, float distance, float scale);
 	//個別でエフェクトを停止する
 	//止めた後、渡したハンドルを-1にする。-1を渡したときは何もしない
 	void StopEffect(int& handle);

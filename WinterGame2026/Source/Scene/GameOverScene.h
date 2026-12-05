@@ -6,6 +6,7 @@ class GameOverScene : public Scene
 {
 public:
 	GameOverScene(SceneController& controller);
+	~GameOverScene();
 
 	void Init() override;
 	void Update() override;

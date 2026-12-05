@@ -1,6 +1,7 @@
 ﻿#include "EffectManager.h"
 #include "EffekseerForDXLib.h"
 #include "Effect.h"
+#include <cmath>
 
 //シングルトンインスタンスを取得
 EffectManager& EffectManager::Instns()
@@ -64,6 +65,10 @@ void EffectManager::Init()
     m_resourceHandles[static_cast<int>(EffectType::EnemySpawn)] = LoadEffekseerEffect("Data/Effect/EnemySpawn.efk");
     //ジャスト回避が決まったときの光
     m_resourceHandles[static_cast<int>(EffectType::JustDodge)] = LoadEffekseerEffect("Data/Effect/JustDodge.efk");
+    //ゲームオーバーに切り替わる前の花びら
+    m_resourceHandles[static_cast<int>(EffectType::GameOverPetals)] = LoadEffekseerEffect("Data/Effect/GameOver_Petals.efk");
+    //ゲームオーバー画面の深海の背景
+    m_resourceHandles[static_cast<int>(EffectType::GameOverAbyss)] = LoadEffekseerEffect("Data/Effect/GameOver_Abyss.efk");
 }
 
 void EffectManager::Update()
@@ -110,6 +115,22 @@ int EffectManager::PlayEffect(EffectType type, const Vector3& pos, const Vector3
     m_effects.push_back(std::move(effect));
 
     return handle;
+}
+
+int EffectManager::PlayEffectInFrontOfCamera(EffectType type, const Vector3& cameraPos, const Vector3& cameraTarget, float distance, float scale)
+{
+    //カメラが見ている向き
+    const Vector3 forward = (cameraTarget - cameraPos).Normalize();
+    const Vector3 pos = cameraPos + forward * distance;
+
+    //エフェクトの+Zをカメラのほうへ向ける//こうするとEffekseerで-Zに置いた背景がカメラから見て奥になる
+    //回し方はブレスと同じで、xが上下の傾き、yが水平の向き
+    const Vector3 toCamera = forward * -1.0f;
+    Vector3 rot;
+    rot.x = asinf(toCamera.y);
+    rot.y = atan2f(-toCamera.x, -toCamera.z);
+
+    return PlayEffect(type, pos, rot, scale);
 }
 
 void EffectManager::StopEffect(int& handle)

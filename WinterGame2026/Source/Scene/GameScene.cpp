@@ -23,6 +23,15 @@ namespace
 {
 	//勝ち負けが決まってから画面を切り替えるまでのフレーム数
 	constexpr int kGameEndWaitFrame = 120;
+
+	//花びらが画面を埋めるまでのフレーム数//Effekseerで作ったときの見た目に合わせる
+	constexpr int kPetalCoverFrame = 65;
+	//ゲームオーバーで花びらを出し始めるフレーム//切り替えるときにちょうど画面が埋まるように逆算する
+	constexpr int kPetalStartFrame = kGameEndWaitFrame - kPetalCoverFrame;
+	//花びらをカメラから離して置く距離
+	constexpr float kPetalDistance = 300.0f;
+	//花びらの拡大率//Effekseerの1単位を20cmにする
+	constexpr float kPetalScale = 20.0f;
 }
 
 GameScene::GameScene(SceneController& controller):
@@ -172,6 +181,14 @@ void GameScene::CheckGameEnd()
 
 	//倒れる様子を少し見せてから切り替える
 	m_gameEndFrame++;
+
+	//倒れたところを見せた後、花びらで画面を覆ってゲームオーバー画面へつなぐ
+	if (isGameOver && m_gameEndFrame == kPetalStartFrame)
+	{
+		const CameraPose pose = m_game.GetCamera().GetPose();
+		EffectManager::Instns().PlayEffectInFrontOfCamera(EffectType::GameOverPetals, pose.pos, pose.target, kPetalDistance, kPetalScale);
+	}
+
 	if (m_gameEndFrame < kGameEndWaitFrame) return;
 
 	//相打ちのときはゲームオーバーにする
