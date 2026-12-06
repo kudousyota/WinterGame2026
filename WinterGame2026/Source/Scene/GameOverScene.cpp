@@ -12,8 +12,6 @@
 
 namespace
 {
-	//見出しの文字の大きさ
-	constexpr int kTitleFontSize = 80;
 	//案内文の文字の大きさ
 	constexpr int kGuideFontSize = 32;
 	//見出しも案内文も画面の横の真ん中に置く
@@ -56,6 +54,8 @@ void GameOverScene::Init()
 	//フェードインの間はUpdateが呼ばれないので、ここで1回更新してカメラをEffekseerに伝えておく
 	EffectManager::Instns().Update();
 
+	m_logo.Setup(kCenterX, kTitlePosY);
+	m_logo.Init();
 	m_guide.Setup(kCenterX, kGuidePosY, "PRESS ENTER TO TITLE", Color::kWhite, kGuideFontSize);
 	m_guide.Init();
 	SoundManager::Instance().PlayBGM(SoundType::BgmGameOver);
@@ -64,6 +64,7 @@ void GameOverScene::Init()
 void GameOverScene::Update()
 {
 	auto& input = Input::Instance();
+	m_logo.Update(input);
 	m_guide.Update(input);
 
 	//光の筋と泡を動かす
@@ -81,8 +82,8 @@ void GameOverScene::Draw()
 	//深海の背景は一番奥なので最初に描く
 	EffectManager::Instns().Draw();
 
-	//見出し
-	FontManager::Instance().DrawCenteredText(kCenterX, kTitlePosY, "GAME OVER", Color::kRed, kTitleFontSize, Color::kBlack);
+	//見出しのロゴ
+	m_logo.Draw();
 
 	//案内文
 	m_guide.Draw();
