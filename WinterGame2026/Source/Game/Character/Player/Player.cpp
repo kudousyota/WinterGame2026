@@ -221,6 +221,10 @@ HitResult Player::OnHit(const AttackData& attackData, int damage)
 
 	//しばらく無敵にして、多段攻撃で動けなくならないようにする
 	m_hitInvincibleFrame = DataManager::GetInstance().GetPlayerParam().hitInvincibleFrame;
+
+	//のけぞらせない攻撃(ブレスなど)はダメージだけ受けて、そのまま動ける
+	if (!attackData.CanFlinch()) return HitResult::DamageOnly;
+
 	ChangeState(std::make_unique<PlayerStateDamage>(*this));
 	return HitResult::Flinch;
 }

@@ -3,7 +3,7 @@
 namespace
 {
 	//各CSVの列の数(足りない行は読まない)
-	constexpr int kHitColumnNum = 14;
+	constexpr int kHitColumnNum = 15;
 	constexpr int kMotionColumnNum = 14;
 	constexpr int kComboColumnNum = 6;
 
@@ -87,6 +87,8 @@ void AttackTable::Load(const Rows& hitRows, const Rows& motionRows, const Rows& 
 		info.hitStopFrame = std::stoi(row[11]);
 		info.shakePower = std::stof(row[12]);
 		info.shakeFrame = std::stoi(row[13]);
+		//0なら当たってものけぞらせない
+		info.canFlinch = std::stoi(row[14]) != 0;
 	}
 
 	//動き(AttackHitにない名前ならat()が例外を投げるので書き忘れに気づける)

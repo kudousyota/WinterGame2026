@@ -5,6 +5,8 @@
 #include "DebugDraw.h"
 #include "Input.h"
 #include "../Effect/EffectManager.h"
+#include "../Game/Character/Enemy/Enemy.h"
+#include <algorithm>
 
 namespace
 {
@@ -25,30 +27,29 @@ namespace
 	constexpr float kMinSqLength = 0.0001f;
 	//開始距離と同じにすると境界でついたり外れたりするので、少し長くする
 	constexpr float kLoseDistance = 1300.0f;
-	//ロックオンしていないときに攻撃で向く距離
-	//遠い敵に向いてその場で空振りしないよう、近い敵だけにする
-	constexpr float kSoftMaxDistance = 350.0f;
-	//スティックを倒していないときは、近い敵なら後ろにいても振り向く(cos180度=-1)
-	constexpr float kNoInputNearMinDot = -1.0f;
 	//ロックオンのマーカーの拡大率
 	constexpr float kMarkerScale = 15.0f;
+
+	//ボスか//ボスは距離に関係なく狙える
+	//大きくて遠くから突進やジャンプをしてくるので、距離で外すとボス戦でロックオンが使えない
+	bool IsBoss(const Character& enemy)
+	{
+		const Enemy* asEnemy = dynamic_cast<const Enemy*>(&enemy);
+		return asEnemy && asEnemy->IsBoss();
+	}
+
+	//ロックオンで使う距離//中心ではなく体の表面までの距離にする
+	//中心で測ると、大きい敵ほど近くにいても遠い扱いになってしまう
+	float CalcLockOnDistance(const Character& enemy, float centerDistance)
+	{
+		return (std::max)(centerDistance - enemy.GetCollisionRadius(), 0.0f);
+	}
 }
 
 void LockOnManager::Start(const Vector3& playerPos, const Vector3& baseDir, const std::vector<std::shared_ptr<Character>>& enemies)
 {
 	//見つからなかったら空のまま
 	m_target = Search(playerPos, baseDir, enemies, kMaxDistance, kLockOnNearMinDot);
-}
-
-std::shared_ptr<Character> LockOnManager::SearchSoft(const Vector3& playerPos, const Vector3& inputDir, const Vector3& forward, const std::vector<std::shared_ptr<Character>>& enemies) const
-{
-	//スティックを倒していればその方向を優先する
-	if (inputDir.SqMagnitude() >= kMinSqLength)
-	{
-		return Search(playerPos, inputDir, enemies, kSoftMaxDistance, kNearMinDot);
-	}
-	//倒していなければ今向いている方向を基準にして、近い敵なら後ろにいても振り向く
-	return Search(playerPos, forward, enemies, kSoftMaxDistance, kNoInputNearMinDot);
 }
 
 void LockOnManager::Release()
@@ -95,17 +96,6 @@ void LockOnManager::Update(const Vector3& playerPos, const Vector3& baseDir, con
 	}
 }
 
-std::shared_ptr<const Character> LockOnManager::GetAttackTarget(const Vector3& playerPos, const Vector3& inputDir, const Vector3& forward, const std::vector<std::shared_ptr<Character>>& enemies) const
-{
-	//ロックオン中はその敵
-	if (auto target = m_target.lock())
-	{
-		return target;
-	}
-	//ロックオンしていないときは、近くで一番狙いやすい敵
-	return SearchSoft(playerPos, inputDir, forward, enemies);
-}
-
 void LockOnManager::CheckTarget(const Vector3& playerPos)
 {
 	//敵が消えていたら空になる
@@ -123,10 +113,13 @@ void LockOnManager::CheckTarget(const Vector3& playerPos)
 		return;
 	}
 
+	//ボスは遠くに離れても外さない
+	if (IsBoss(*target)) return;
+
 	//距離が遠すぎる敵は外す
 	Vector3 toTarget = target->GetCenterPos() - playerPos;
 	toTarget.y = 0.0f;
-	if (toTarget.SqMagnitude() > kLoseDistance * kLoseDistance)
+	if (CalcLockOnDistance(*target, toTarget.Magnitude()) > kLoseDistance)
 	{
 		Release();
 	}
@@ -196,19 +189,23 @@ std::shared_ptr<Character> LockOnManager::Search(const Vector3& playerPos, const
 		Vector3 toEnemy = enemy->GetCenterPos() - playerPos; 
 		toEnemy.y = 0.0f;
 
-		//距離が遠すぎる敵は無視
 		float sqDistance = toEnemy.SqMagnitude();
-		if (sqDistance > maxDistance * maxDistance)continue;
 		//重なっている敵は無視
 		if (sqDistance < kMinSqLength)continue;
-		float distance = sqrtf(sqDistance);
+		float centerDistance = sqrtf(sqDistance);
+		//体の表面までの距離で比べる
+		float distance = CalcLockOnDistance(*enemy, centerDistance);
+		//距離が遠すぎる敵は無視//ボスはどれだけ遠くても狙える
+		const bool isBoss = IsBoss(*enemy);
+		if (!isBoss && distance > maxDistance)continue;
 		//正面に近い敵ほど点数が高くなるようにする
-		float dot = baseDirNorm.Dot(toEnemy / distance);
+		float dot = baseDirNorm.Dot(toEnemy / centerDistance);
 		//近い敵は横にいても狙えるようにする
 		float minDot = (distance < kNearDistance) ? nearMinDot : kMinDot;
 		if (dot < minDot)continue;
 		//距離が近いほど点数が高くなるようにする,探す距離に対する割合で減点する
-		float score = dot - (distance / maxDistance) * kDistanceWeight;
+		//ボスは探す距離より遠いこともあるので、減点は探す距離の分までにする
+		float score = dot - ((std::min)(distance, maxDistance) / maxDistance) * kDistanceWeight;
 		if (score > bestScore)
 		{
 			bestScore = score;
@@ -241,10 +238,10 @@ void LockOnManager::Switch(int dir, const Vector3& playerPos, const Vector3& bas
 		if (enemy == current) continue;
 		if (enemy->IsDead()) continue;
 
-		//遠すぎる敵は無視
+		//遠すぎる敵は無視//ボスはどれだけ遠くても選べる
 		Vector3 toEnemy = enemy->GetCenterPos() - playerPos;
 		toEnemy.y = 0.0f;
-		if (toEnemy.SqMagnitude() > kMaxDistance * kMaxDistance) continue;
+		if (!IsBoss(*enemy) && CalcLockOnDistance(*enemy, toEnemy.Magnitude()) > kMaxDistance) continue;
 		//後ろの敵を選ばないようにする
 		if (toEnemy.Dot(baseDir) < 0.0f) continue;
 

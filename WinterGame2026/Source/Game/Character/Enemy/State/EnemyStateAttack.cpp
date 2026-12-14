@@ -90,6 +90,8 @@ void EnemyStateAttack::Update()
 	{
 		//攻撃を申請するだけ
 		AttackRequest request{ AttackData(CharacterType::Enemy, m_info.type, m_info.damage, m_info.radius) };
+		//ブレスのように長く出続ける攻撃は、のけぞらせると抜け出せなくなるのでCSVで止められる
+		request.data.SetCanFlinch(m_info.canFlinch);
 		request.attackId = m_attackId;
 		request.forwardOffset = m_enemy.GetHitForwardOffset();
 		request.height = m_enemy.GetHitHeight();

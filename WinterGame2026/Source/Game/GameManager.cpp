@@ -146,7 +146,8 @@ void GameManager::UpdateWorld()
 	//演出で操作を止めている間はロックオンのボタンも効かなくする
 	m_lockOn.SetInputEnabled(!m_pPlayer->IsInputLocked());
 	m_lockOn.Update(m_pPlayer->GetPos(), m_pCamera->GetForward(), enemies);
-	m_pPlayer->SetAttackTarget(m_lockOn.GetAttackTarget(m_pPlayer->GetPos(), m_pPlayer->GetMoveInput(), m_pPlayer->GetForward(), enemies));
+	//攻撃で吸い付くのはロックオンしている敵だけ//していなければスティックの方向へ出す
+	m_pPlayer->SetAttackTarget(m_lockOn.GetTarget());
 	m_pPlayer->Update();
 	m_enemyManager.Update();
 

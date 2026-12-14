@@ -25,10 +25,6 @@ public:
 	//狙っている敵の身長(カメラが大きい敵を見上げるのに使う)
 	std::optional<float> GetTargetHeight() const;
 
-	//攻撃で向く敵
-	//inputDir:スティックの方向(倒していなければ長さ0) forward:今向いている方向
-	std::shared_ptr<const Character> GetAttackTarget(const Vector3& playerPos, const Vector3& inputDir, const Vector3& forward, const std::vector<std::shared_ptr<Character>>& enemies) const;
-
 #ifdef _DEBUG
 	//ロックオンできる範囲を足元に描く(baseDir:探すときの基準の向き)
 	void DrawDebug(const Vector3& playerPos, const Vector3& baseDir) const;
@@ -39,8 +35,6 @@ private:
 	void Start(const Vector3& playerPos, const Vector3& baseDir, const std::vector<std::shared_ptr<Character>>& enemies);
 	//狙っている敵がまだ狙えるか調べて狙えなければ外す
 	void CheckTarget(const Vector3& playerPos);
-	//ロックオンしていないときに攻撃で向く敵を取得する
-	std::shared_ptr<Character> SearchSoft(const Vector3& playerPos, const Vector3& inputDir, const Vector3& forward, const std::vector<std::shared_ptr<Character>>& enemies) const;
 	//maxDistance以内で一番点数の高い敵を取得する
 	//nearMinDot:近い敵を狙える角度
 	std::shared_ptr<Character> Search(const Vector3& playerPos, const Vector3& baseDir, const std::vector<std::shared_ptr<Character>>& enemies, float maxDistance, float nearMinDot)const;

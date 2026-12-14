@@ -75,6 +75,8 @@ public:
 		//当たったときのカメラシェイクの強さとフレーム数
 		float shakePower = 0.0f;
 		int shakeFrame = 0;
+		//当たった相手をのけぞらせるか//falseならダメージだけ与える
+		bool canFlinch = true;
 	};
 
 	//CSVの行データ
