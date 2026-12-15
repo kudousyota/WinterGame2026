@@ -154,10 +154,8 @@ void TutorialScene::OpenPauseMenu()
 
 bool TutorialScene::IsSkipHeld() const
 {
-	const Input& input = Input::Instance();
-	//LBはロックオンと同じボタン//RBと両方押しているときだけにして、ロックオンだけで飛ばないようにする
-	const bool isPadHeld = input.IsPressed("target") && input.IsPressed("skipRB");
-	return isPadHeld || input.IsPressed("skipKey");
+	//パッドのLT+RTとキーボードのNはInputがまとめて"skip"にしている
+	return Input::Instance().IsPressed("skip");
 }
 
 void TutorialScene::UpdateSkip()

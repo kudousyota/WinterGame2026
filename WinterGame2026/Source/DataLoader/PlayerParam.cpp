@@ -62,6 +62,9 @@ void PlayerParam::Load(const std::vector<std::vector<std::string>>& rows)
 
 	//被弾
 	hitInvincibleFrame = getInt("HitInvincibleFrame");
+	hitAnimScale = get("HitAnimScale");
+	hitDodgeFrame = getInt("HitDodgeFrame");
+	hitRecoverFrame = getInt("HitRecoverFrame");
 
 	//入力
 	inputBufferFrame = getInt("InputBufferFrame");

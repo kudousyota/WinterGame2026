@@ -25,6 +25,9 @@ private:
 	void SummonWitchHand();
 	//この攻撃の攻撃判定を申請する
 	void RequestHit();
+	//後隙(recoverFrameから先)をスティックの移動かジャンプで切り上げる
+	//切り上げてステートを変えたらtrue
+	bool TryRecoverCancel();
 
 	//長押しで撃ち始めたときに、弾が出る位置へ魔法陣を出す
 	void OpenShotCircle();

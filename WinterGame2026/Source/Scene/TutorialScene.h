@@ -24,7 +24,7 @@ private:
 	void UpdateFinishMenu();
 	//ポーズメニューを積む//ステージ1へは全部終わってから選べる
 	void OpenPauseMenu();
-	//LB+RB(キーボードはN)を長押ししたら今のステップを飛ばす
+	//LT+RT(キーボードはN)を長押ししたら今のステップを飛ばす
 	void UpdateSkip();
 	//飛ばすボタンを押しているか
 	bool IsSkipHeld()const;

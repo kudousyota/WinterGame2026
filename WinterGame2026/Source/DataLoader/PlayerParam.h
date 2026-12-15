@@ -43,6 +43,12 @@ struct PlayerParam
 	//被弾
 	//被弾後の無敵フレーム数
 	int hitInvincibleFrame = 0;
+	//のけぞりアニメーションの再生速度
+	float hitAnimScale = 1.0f;
+	//のけぞってから回避で抜けられるようになるまでのフレーム数
+	int hitDodgeFrame = 0;
+	//のけぞってから移動、ジャンプ、攻撃で動き出せるようになるまでのフレーム数
+	int hitRecoverFrame = 0;
 
 	//入力
 	//先行入力を覚えておくフレーム数

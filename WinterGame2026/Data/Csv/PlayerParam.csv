@@ -20,6 +20,9 @@ WitchTimeFrame,300,length of witch time
 WitchTimeScale,0.2,enemy time scale during witch time
 #--- damage ---
 HitInvincibleFrame,60,invincible frames after being hit
+HitAnimScale,1.5,play speed of the flinch animation
+HitDodgeFrame,15,frames after being hit before a dodge can break the flinch
+HitRecoverFrame,36,frames after being hit before moving jumping or attacking can break the flinch
 #--- input ---
 InputBufferFrame,8,how long a button press is remembered. Shared by Idle Walk Jump Attack
 #--- attack ---

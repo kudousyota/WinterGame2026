@@ -124,9 +124,11 @@ std::string EnemyStateJumpAttack::GetDebugInfo() const
 	if (m_frame >= m_info.moveEndFrame) phase = "Landed";
 	else if (m_frame >= m_info.moveStartFrame) phase = "Air";
 
-	char buf[160];
-	sprintf_s(buf, "%s  Frame:%.1f/%d  Phase:%s  Hit:%s  Id:%d",
-		m_info.animName.c_str(), m_frame, m_info.totalFrame, phase, IsHitActive() ? "ON" : "OFF", m_attackId);
+	char buf[192];
+	//Anim:アニメの何フレーム目か//Blenderのフレーム番号-1と同じなので、判定のタイミング合わせに使う
+	sprintf_s(buf, "%s  Frame:%.1f/%d  Anim:%.1f  Phase:%s  Hit:%s  Id:%d",
+		m_info.animName.c_str(), m_frame, m_info.totalFrame, m_enemy.GetAnim().GetCurrentAnimTime(),
+		phase, IsHitActive() ? "ON" : "OFF", m_attackId);
 	return buf;
 }
 #endif

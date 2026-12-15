@@ -4,7 +4,7 @@ namespace
 {
 	//各CSVの列の数(足りない行は読まない)
 	constexpr int kHitColumnNum = 15;
-	constexpr int kMotionColumnNum = 14;
+	constexpr int kMotionColumnNum = 15;
 	constexpr int kComboColumnNum = 6;
 
 	//CSVに書いた名前をAttackTypeに変換する
@@ -112,6 +112,8 @@ void AttackTable::Load(const Rows& hitRows, const Rows& motionRows, const Rows& 
 		info.windupAnimScale = std::stof(row[11]);
 		info.animScale = std::stof(row[12]);
 		info.loopAnim = std::stoi(row[13]) != 0;
+		//後隙を移動とジャンプで切り上げられるフレーム//0なら切り上げられない
+		info.recoverFrame = std::stoi(row[14]);
 	}
 
 	//コンボのつながり

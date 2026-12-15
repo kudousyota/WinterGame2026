@@ -33,6 +33,13 @@ namespace
 	//課題の文と回数の間
 	constexpr int kCountSpacing = 20;
 
+	//移動のステップは回数(フレーム数)ではなくゲージで見せる
+	//ゲージの幅と高さ
+	constexpr int kProgressGaugeWidth = 160;
+	constexpr int kProgressGaugeHeight = 12;
+	//ゲージの空いている所の色//後ろのゲーム画面と区別できるくらい暗くする
+	constexpr unsigned int kProgressGaugeBackColor = 0x302040;
+
 	//ステップが変わってから真ん中で止まって見せるフレーム数
 	constexpr int kHoldFrame = 60;
 	//真ん中から右上へ動くのにかけるフレーム数
@@ -46,7 +53,7 @@ namespace
 	constexpr int kCenterBandAlpha = 150;
 
 	//ステップを飛ばす案内//STEPの段の左に並べる
-	const char* const kSkipHintText = "LB+RB長押しでスキップ";
+	const char* const kSkipHintText = "LT+RT長押しでスキップ";
 	//案内とSTEPの間
 	constexpr int kSkipHintSpacing = 32;
 	//長押しのゲージの太さ//STEPの段の帯の下の辺に沿って伸ばす
@@ -152,8 +159,10 @@ void TutorialTaskUI::Draw()
 
 	//課題の文と何回できたか//回数は色を変えて文の右に並べる
 	const std::string taskText = step->text;
+	//移動はフレーム数を数えているので「37 / 120」と出しても分かりにくい//ゲージにする
+	const bool isGauge = (step->goal == TutorialGoal::Move);
 	const std::string countText = std::to_string(m_pGuide->GetCount()) + " / " + std::to_string(step->requiredCount);
-	const int countWidth = font.GetTextWidth(countText, kTaskFontSize);
+	const int countWidth = isGauge ? kProgressGaugeWidth : font.GetTextWidth(countText, kTaskFontSize);
 	const int taskWidth = font.GetTextWidth(taskText, kTaskFontSize);
 	const int taskLeft = textRight - countWidth - kCountSpacing - taskWidth;
 
@@ -187,7 +196,29 @@ void TutorialTaskUI::Draw()
 
 	DrawBand(taskLeft - kTextPaddingX, kTaskPosY, kTaskFontSize + kBandPaddingY * 2);
 	font.DrawLeftText(taskLeft, kTaskPosY, taskText, Color::kWhite, kTaskFontSize, Color::kBlack);
-	font.DrawLeftText(textRight - countWidth, kTaskPosY, countText, Color::kPurple, kTaskFontSize, Color::kBlack);
+	if (isGauge)
+	{
+		const float rate = static_cast<float>(m_pGuide->GetCount()) / static_cast<float>(step->requiredCount);
+		DrawProgressGauge(textRight - countWidth, kTaskPosY, rate);
+	}
+	else
+	{
+		font.DrawLeftText(textRight - countWidth, kTaskPosY, countText, Color::kPurple, kTaskFontSize, Color::kBlack);
+	}
+}
+
+void TutorialTaskUI::DrawProgressGauge(int left, int centerY, float rate) const
+{
+	const int top = centerY - kProgressGaugeHeight / 2;
+	const int right = left + kProgressGaugeWidth;
+	const int bottom = top + kProgressGaugeHeight;
+	//満タンを超えて描かないようにする
+	const int fillRight = left + static_cast<int>(kProgressGaugeWidth * std::clamp(rate, 0.0f, 1.0f));
+
+	//空いている所、たまった所、枠の順に描く//スキップのゲージと同じ紫でそろえる
+	DrawBox(left, top, right, bottom, kProgressGaugeBackColor, true);
+	DrawBox(left, top, fillRight, bottom, Color::kPurple, true);
+	DrawBox(left, top, right, bottom, Color::kWhite, false);
 }
 
 void TutorialTaskUI::DrawWitchTimeMessage() const

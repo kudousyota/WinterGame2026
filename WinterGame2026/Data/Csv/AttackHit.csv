@@ -21,13 +21,15 @@ AirSkyKick,36,52,30,80,0,0,1,0,0,0,8,12,16,1
 #enemy attacks on the player
 Attack,50,60,0,70,0,0,0,0,0,0,5,8,12,1
 Breath,45,120,5,40,15,0,0,1000,0,25,2,3,6,0
-WarrokPunch,52,72,15,130,0,0,0,0,0,0,5,8,12,1
-WarrokSwipe,68,84,20,200,0,0,0,0,0,0,5,8,12,1
-WarrokJumpAttack,116,124,25,350,0,0,0,0,0,0,8,12,16,1
+#enemy hit frames match the swing in the animation (checked frame by frame in Blender)
+#anim frame per game frame = 0.5 x windupAnimScale until windupFrame, then 0.5
+WarrokPunch,50,59,15,130,0,0,0,0,0,0,5,8,12,1
+WarrokSwipe,71,85,20,200,0,0,0,0,0,0,5,8,12,1
+WarrokJumpAttack,122,130,25,350,0,0,0,0,0,0,8,12,16,1
 WarrokCharge,60,110,25,220,0,0,0,0,0,0,8,12,16,1
-GoblinAttack,42,52,10,60,0,0,0,0,0,0,5,8,12,1
+GoblinAttack,55,68,10,60,0,0,0,0,0,0,5,8,12,1
 #wicked weave
 WitchHand,15,35,60,150,0,400,1,0,0,0,12,16,20,1
 WitchLeg,15,35,50,150,0,400,1,0,0,0,12,16,20,1
 WitchStomp,15,35,50,150,0,0,1,0,0,0,12,16,20,1
-DummyAttack,42,52,5,60,0,0,0,0,0,0,5,8,12,1
+DummyAttack,55,68,5,60,0,0,0,0,0,0,5,8,12,1

@@ -17,6 +17,8 @@ namespace
 
 	constexpr float kOn = 0.7f;
 	constexpr float kOff = 0.3f;
+	//トリガーを押したとみなす深さ(0～255)//半分くらい引いたら押した扱いにする
+	constexpr unsigned char kTriggerOn = 128;
 }
 
 Input& Input::Instance()
@@ -59,10 +61,11 @@ void Input::InitializeInputTable()
 	//ロックオン対象の切り替え
 	m_inputTable["targetRight"] = { {PeripheralType::keyboard,KEY_INPUT_E} };
 	m_inputTable["targetLeft"] = { {PeripheralType::keyboard,KEY_INPUT_Q} };
-	//チュートリアルのステップを飛ばす
-	//パッドはLB(target)とRBの同時長押し、キーボードはNの長押し//どちらもTutorialSceneが組み合わせて見る
-	m_inputTable["skipKey"] = { { PeripheralType::keyboard,KEY_INPUT_N } };
-	m_inputTable["skipRB"] = { { PeripheralType::pad1,PAD_INPUT_6 } };	// PADのRBボタン
+	//チュートリアルのステップを飛ばす(TutorialSceneが長押しを数える)
+	//キーボードはN、パッドはLTとRTの同時押し
+	//トリガーはボタンのビットにないのでUpdateでXInputから読んで足す
+	//ほかの操作に使っていない組み合わせにして、うっかり飛ばさないようにする
+	m_inputTable["skip"] = { { PeripheralType::keyboard,KEY_INPUT_N } };
 	//カメラを背中側へ戻す
 	m_inputTable["cameraReset"] = { { PeripheralType::keyboard,KEY_INPUT_R},
 								{ PeripheralType::pad1,PAD_INPUT_10 } };	// PADの右スティック押し込み
@@ -153,6 +156,16 @@ void Input::Update(int nowFrame)
 		stickOnL = (rx < -kOn);
 	}
 	m_inputData["targetLeft"] = m_inputData["targetLeft"] || stickOnL;
+
+	//LTとRTの同時押し
+	//DirectInputでは左右のトリガーが1本の軸を分け合っていて、両方押すと打ち消し合って0になる
+	//XInputなら左右を別々に読めるので、XInputのパッドのときだけ見る(違うパッドは-1が返る)
+	XINPUT_STATE xinput{};
+	if (GetJoypadXInputState(DX_INPUT_PAD1, &xinput) == 0)
+	{
+		const bool isBothTriggers = xinput.LeftTrigger >= kTriggerOn && xinput.RightTrigger >= kTriggerOn;
+		m_inputData["skip"] = m_inputData["skip"] || isBothTriggers;
+	}
 	//全ボタンの状態が確定してから、押された瞬間のボタンのフレーム番号を記録する
 	//押していないボタンは前の記録のまま
 	for (auto& [name, frame] : m_lastTriggeredFrame)

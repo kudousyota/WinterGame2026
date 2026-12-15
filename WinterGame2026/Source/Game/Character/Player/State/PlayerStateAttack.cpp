@@ -2,6 +2,7 @@
 #include "PlayerStateIdle.h"
 #include "PlayerStateWalk.h"
 #include "PlayerStateDodge.h"
+#include "PlayerStateJump.h"
 #include "../../../../System/Input.h"
 #include "../../../../DataLoader/DataManager.h"
 #include "../../../../Effect/EffectManager.h"
@@ -275,6 +276,12 @@ void PlayerStateAttack::Update()
 	//ボタンを離したら魔法陣を消す
 	CloseShotCircle();
 
+	//後隙はスティックの移動かジャンプで切り上げられる
+	if (TryRecoverCancel())
+	{
+		return;
+	}
+
 	//前進する
 	UpdateMove();
 
@@ -291,6 +298,32 @@ void PlayerStateAttack::Update()
 		RequestHit();
 	}
 	m_frame++;
+}
+
+bool PlayerStateAttack::TryRecoverCancel()
+{
+	//空中の攻撃は着地で終わるので、地上の攻撃だけ
+	if (m_isAir) return false;
+	//0なら切り上げられない技
+	if (m_info.recoverFrame <= 0 || m_frame < m_info.recoverFrame) return false;
+	//演出で操作を止めている間は動かさない
+	if (m_player.IsInputLocked()) return false;
+
+	auto& input = Input::Instance();
+	//ジャンプで切り上げる
+	if (input.IsBuffered("Jump", Param().inputBufferFrame))
+	{
+		input.ConsumeBuffer("Jump");
+		m_player.ChangeState(std::make_unique<PlayerStateJump>(m_player, true));
+		return true;
+	}
+	//スティックを倒したら歩き出す
+	if (GetMoveInput().SqMagnitude() > 0.0f)
+	{
+		ChangeState<PlayerStateWalk>();
+		return true;
+	}
+	return false;
 }
 
 void PlayerStateAttack::RequestHit()

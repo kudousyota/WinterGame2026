@@ -23,6 +23,8 @@ private:
 	float GetMoveRate()const;
 	//ウィッチタイム中に真ん中へ一言出す//敵が遅い間に攻撃すればいいと気づかせる
 	void DrawWitchTimeMessage()const;
+	//回数の代わりに出す進み具合のゲージ//left:左端 centerY:縦の中心 rate:0～1
+	void DrawProgressGauge(int left, int centerY, float rate)const;
 
 	//課題を読む進行役//所有しない//読むだけなのでconst
 	const TutorialGuide* m_pGuide = nullptr;

@@ -22,6 +22,9 @@ public:
 		int comboStartFrame = 0;
 		//次の攻撃が予約されていたら、このフレームで次の攻撃に切り替える
 		int cancelFrame = 0;
+		//地上の攻撃は、このフレームからスティックの移動とジャンプで後隙を切り上げられる
+		//0なら切り上げられず、totalFrameまで待つ
+		int recoverFrame = 0;
 		//ダメージ
 		int damage = 0;
 		//攻撃判定の半径

@@ -10,4 +10,8 @@ public:
 	void Enter() override;
 	void Update() override;
 	StateKind GetKind() const override { return StateKind::Damage; }
+
+private:
+	//のけぞってからのフレーム数
+	int m_frame = 0;
 };

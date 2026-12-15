@@ -139,12 +139,13 @@ void EnemyStateAttack::PlayBreathEffect()
 #ifdef _DEBUG
 std::string EnemyStateAttack::GetDebugInfo() const
 {
-	char buf[160];
+	char buf[192];
 	//判定が出ていない間は長さ0として表示する
 	const float length = IsHitActive() ? CalcHitLength() : 0.0f;
-	sprintf_s(buf, "%s  Frame:%.1f/%d  Hit:%s  Id:%d  Len:%.0f/%.0f",
-		m_info.animName.c_str(), m_frame, m_info.totalFrame, IsHitActive() ? "ON" : "OFF", m_attackId,
-		length, m_info.length);
+	//Anim:アニメの何フレーム目か//Blenderのフレーム番号-1と同じなので、判定のタイミング合わせに使う
+	sprintf_s(buf, "%s  Frame:%.1f/%d  Anim:%.1f  Hit:%s  Id:%d  Len:%.0f/%.0f",
+		m_info.animName.c_str(), m_frame, m_info.totalFrame, m_enemy.GetAnim().GetCurrentAnimTime(),
+		IsHitActive() ? "ON" : "OFF", m_attackId, length, m_info.length);
 	return buf;
 }
 #endif
