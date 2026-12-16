@@ -9,12 +9,12 @@ namespace
 	constexpr float kSpawnWallMargin = 150.0f;
 }
 
-void EnemySpawner::Init(const SpawnTable& table)
+void EnemySpawner::Init(const SpawnTable& table, int startWave)
 {
 	m_table = table;
 	m_requests.clear();
 	m_waitFrame = 0;
-	StartWave(0);
+	StartWave(startWave);
 }
 
 void EnemySpawner::Update(int aliveCount, const SpawnContext& context)

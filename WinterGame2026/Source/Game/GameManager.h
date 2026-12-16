@@ -30,7 +30,7 @@ public:
 
 	//ステージ、プレイヤー、カメラを作る
 	//stageTypeは読み込むステージ//maxGateNumはゲートの最大数。ゲートがないなら0
-	void Init(Stage::Type stageType, int maxGateNum);
+	void Init(Stage::Type stageType, int maxGateNum, const Vector3& playerStartPos = Vector3(0.0f,0.0f,0.0f));
 
 	//1フレーム分進める
 	//タイマー、キャラクター、攻撃判定、カメラ、エフェクト、消えた敵の片付け
@@ -45,6 +45,7 @@ public:
 	//名前から敵を作って出す
 	//groundPosは地面の位置//高さが違う床に合わせ、浮いている敵はその分上に置く
 	void SpawnEnemy(const std::string& name, const Vector3& groundPos);
+	
 	//全部の敵をすぐに消す//死亡演出は出さない
 	//チュートリアルでステップが変わったときに使う
 	void ClearEnemies();

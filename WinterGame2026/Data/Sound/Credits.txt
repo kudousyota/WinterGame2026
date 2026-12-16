@@ -18,6 +18,7 @@ SE/Swing.mp3           No.1165514  ブン/振る/投げる/斬る/風/風切り�
 SE/Pause.mp3           No.1073030  ポーズ画面を開く音
 SE/TaskClear.mp3       No.910645   しっくりくるゲーム操作音48達成
 SE/GateOpen.mp3        No.1737471  パキャンッ！砕け散る魔法結界の破壊音
+SE/WickedWeaveHit.mp3  No.861228   でかい手のヒット音
 
 [BGM]
 BGM/Battle_Orchestra.mp3  No.133853   ゲーム向け勇ましい戦闘曲オーケストラ系

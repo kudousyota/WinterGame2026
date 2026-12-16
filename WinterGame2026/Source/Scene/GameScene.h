@@ -9,7 +9,8 @@
 class GameScene : public Scene
 {
 public:
-	GameScene(SceneController& controller);
+	//trueならボス戦の途中から続きで始める
+	GameScene(SceneController& controller,bool isBossContinue = false);
 	~GameScene();
 
 	void Init() override;
@@ -32,6 +33,9 @@ private:
 	int m_gameEndFrame = 0;
 	//ゲームオーバーへつなぐ花びら//カメラが動いても画面の真ん中に出し続ける
 	int m_petalHandle = -1;
+
+	//ボスの前から始めるか
+	bool m_isBossContinue = false;
 
 	//本編とチュートリアルで共通のゲームの中身
 	GameManager m_game;

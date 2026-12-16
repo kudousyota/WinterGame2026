@@ -23,7 +23,8 @@ struct SpawnContext
 class EnemySpawner
 {
 public:
-	void Init(const SpawnTable& table);
+	//startWaveは最初に始めるウェーブの番号//ボスの前から始めるときに途中のウェーブを渡す
+	void Init(const SpawnTable& table, int startWave = 0);
 	/// <summary>
 	/// スポーン要求を更新する
 	/// </summary>

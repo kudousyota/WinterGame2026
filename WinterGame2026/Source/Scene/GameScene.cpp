@@ -6,6 +6,7 @@
 #include "SceneController.h"
 #include "GameClearScene.h"
 #include "GameOverScene.h"
+#include "PetalSetting.h"
 #include "PauseScene.h"
 #include "../System/Input.h"
 #include "../System/SoundManager.h"
@@ -25,14 +26,20 @@ namespace
 	constexpr int kGameEndWaitFrame = 120;
 
 	//ゲームオーバーで花びらを出し始めるフレーム//切り替えるときにちょうど画面が埋まるように逆算する
-	//花びらの大きさや埋まるまでの長さは、続きを流すGameOverSceneと合わせるのでそちらに置いている
-	constexpr int kPetalStartFrame = kGameEndWaitFrame - GameOverScene::kPetalCoverFrame;
+	//花びらの大きさや埋まるまでの長さは、続きを流すGameOverSceneと合わせるのでPetalSettingに置いている
+	constexpr int kPetalStartFrame = kGameEndWaitFrame - PetalSetting::kCoverFrame;
+
+	//ボスの前から始めるときの番号
+	constexpr int kBossWave = 2;
+	//ボスの前から始めるときのプレイヤーの位置
+	const Vector3 kBossStartPos = Vector3(0.0f, 0.0f, 13100.0f);
 }
 
-GameScene::GameScene(SceneController& controller):
+GameScene::GameScene(SceneController& controller, bool isBossContinue):
 Scene(controller),
 m_frameCount(0)
 {
+	m_isBossContinue = isBossContinue;
 }
 
 GameScene::~GameScene()
@@ -51,12 +58,24 @@ void GameScene::Init()
 	SetUseZBuffer3D(true);//Zバッファを使う
 	SetWriteZBuffer3D(true);//描画する物体はZバッファにも距離を書き込む
 
+	int startWave = 0;
+	if(m_isBossContinue)
+	{
+		startWave = kBossWave;
+	}
+
+	Vector3 startPos = Vector3(0.0f, 0.0f, 0.0f);
+	if (m_isBossContinue)
+	{
+		startPos = kBossStartPos;
+	}
+
 	//ステージ、プレイヤー、カメラ、ゲートを用意する
 	const auto& spawnTable = DataManager::GetInstance().GetSpawnTable();
-	m_game.Init(Stage::Type::Temple, spawnTable.GetMaxGateNum());
+	m_game.Init(Stage::Type::Temple, spawnTable.GetMaxGateNum(),startPos);
 
 	//敵はプレイヤーを狙うからプレイヤーの後に準備する
-	m_spawner.Init(spawnTable);
+	m_spawner.Init(spawnTable,startWave);
 
 	//UIを登録してからまとめて初期化する
 	m_uiManager.Add(std::make_unique<WitchTimeNeedleUI>());
@@ -100,7 +119,7 @@ void GameScene::Update()
 	//(本編のカメラと演出のカメラのどちらが使われていても、DxLibに渡したカメラを見れば合う)
 	if (m_petalHandle != -1)
 	{
-		EffectManager::Instns().SetEffectInFrontOfCamera(m_petalHandle, GetCameraPosition(), GetCameraTarget(), GameOverScene::kPetalDistance);
+		EffectManager::Instns().SetEffectInFrontOfCamera(m_petalHandle, GetCameraPosition(), GetCameraTarget(), PetalSetting::kDistance);
 	}
 
 	//このフレームの戦闘で起きたことを受け取る//受け取らないとGameManagerにたまり続ける
@@ -189,7 +208,7 @@ void GameScene::CheckGameEnd()
 	if (isGameOver && m_gameEndFrame == kPetalStartFrame)
 	{
 		m_petalHandle = EffectManager::Instns().PlayEffectInFrontOfCamera(EffectType::GameOverPetals,
-			GetCameraPosition(), GetCameraTarget(), GameOverScene::kPetalDistance, GameOverScene::kPetalScale);
+			GetCameraPosition(), GetCameraTarget(), PetalSetting::kDistance, PetalSetting::kScale);
 	}
 
 	if (m_gameEndFrame < kGameEndWaitFrame) return;
@@ -197,8 +216,10 @@ void GameScene::CheckGameEnd()
 	//相打ちのときはゲームオーバーにする
 	if (isGameOver)
 	{
+		//ボスが出ていたらボス戦で負けたので、ボスの前から始められるようにする
+		const bool isBossBattle = m_game.GetBossCutscene().GetBoss() != nullptr;
 		//花びらで画面が埋まっているので黒のフェードはしない//続きはGameOverSceneが流す
-		m_controller.ChangeScene(std::make_shared<GameOverScene>(m_controller), false);
+		m_controller.ChangeScene(std::make_shared<GameOverScene>(m_controller,isBossBattle), false);
 	}
 	else
 	{

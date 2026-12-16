@@ -323,6 +323,7 @@
     <ClInclude Include="Source\Scene\TitleScene.h" />
     <ClInclude Include="Source\Scene\GameClearScene.h" />
     <ClInclude Include="Source\Scene\GameOverScene.h" />
+    <ClInclude Include="Source\Scene\PetalSetting.h" />
     <ClInclude Include="Source\DataLoader\StatusData.h" />
     <ClInclude Include="Source\DataLoader\PlayerParam.h" />
     <ClInclude Include="Source\System\Timer.h" />

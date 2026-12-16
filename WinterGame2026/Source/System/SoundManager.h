@@ -31,6 +31,8 @@ enum class SoundType
 	Shout,
 	Landing,
 	WickedWeave,
+	//でかい手が当たったとき
+	WickedWeaveHit,
 	Max
 
 };

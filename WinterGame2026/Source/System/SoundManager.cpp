@@ -47,6 +47,7 @@ namespace
 		{ "Data/Sound/SE/Shout.mp3",		170, false, 1 },
 		{ "Data/Sound/SE/Landing.mp3",		170, false, 2 },
 		{ "Data/Sound/SE/WickedWeave.mp3",	170, false, 2 },
+		{ "Data/Sound/SE/WickedWeaveHit.mp3",170, false, 3 },
 	};
 	static_assert(std::size(kSoundInfos) == static_cast<size_t>(SoundType::Max), "SoundTypeと表の数が合っていない");
 }

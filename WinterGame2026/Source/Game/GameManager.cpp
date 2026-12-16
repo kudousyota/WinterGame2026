@@ -71,7 +71,7 @@ GameManager::GameManager() :
 {
 }
 
-void GameManager::Init(Stage::Type stageType, int maxGateNum)
+void GameManager::Init(Stage::Type stageType, int maxGateNum, const Vector3& playerStartPos)
 {
 	//ステージの生成
 	m_pStage = std::make_shared<Stage>();
@@ -80,6 +80,12 @@ void GameManager::Init(Stage::Type stageType, int maxGateNum)
 	//先にプレイヤーを生成
 	m_pPlayer = std::make_shared<Player>();
 	m_pPlayer->Init();
+
+	//Initで原点に置かれるので、その後に最初の位置へ置き直す
+	//Warpにして前の位置も合わせる//原点から動いたことにならないようにする
+	m_pPlayer->Warp(playerStartPos);
+	//フェードイン中はUpdateが呼ばれないので、最初の位置をモデルにも反映しておく
+	m_pPlayer->LateUpdate();
 
 	//ゲートの初期化
 	m_gate.Init(maxGateNum);
@@ -188,9 +194,20 @@ void GameManager::UpdateWorld()
 		//当たった所にヒットのエフェクトを出す//無敵などで受けなかったときは出さない
 		if (event.type == BattleEvent::Type::Hit && event.result != HitResult::Ignored)
 		{
+			//でかい手は専用の音にする//手も足も踏みつけも同じ音
+			const bool isWickedWeave = event.attackType == AttackType::WitchHand ||
+				event.attackType == AttackType::WitchLeg ||
+				event.attackType == AttackType::WitchStomp;
 			//叩き落としととどめと弱点は重い音にして手ごたえを変える
 			const bool isStrong = event.result == HitResult::Knockdown || event.result == HitResult::Killed || event.isWeakPoint;
-			SoundManager::Instance().PlaySE(isStrong ? SoundType::StrongHit : SoundType::Hit);
+			if (isWickedWeave)
+			{
+				SoundManager::Instance().PlaySE(SoundType::WickedWeaveHit);
+			}
+			else
+			{
+				SoundManager::Instance().PlaySE(isStrong ? SoundType::StrongHit : SoundType::Hit);
+			}
 			EffectManager::Instns().PlayEffect(EffectType::Hit, event.hitPos, Vector3(), kHitEffectScale);
 			//弱点なら金色の破裂も重ねる//3倍ダメージが入ったとわかるようにする
 			if (event.isWeakPoint)

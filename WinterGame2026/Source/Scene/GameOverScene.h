@@ -1,20 +1,14 @@
 ﻿#pragma once
 #include "Scene.h"
-#include "../UI/BlinkTextUI.h"
 #include "../UI/ContinueLogoUI.h"
+#include "../UI/MenuCursorUI.h"
+#include <vector>
 
 class GameOverScene : public Scene
 {
 public:
-	//ゲームオーバーへつなぐ花びら//GameSceneで画面を埋め、このシーンで続きを流して散らす
-	//花びらが画面を埋めるまでのフレーム数//Effekseerで作ったときの見た目に合わせる
-	static constexpr int kPetalCoverFrame = 65;
-	//花びらをカメラから離して置く距離
-	static constexpr float kPetalDistance = 300.0f;
-	//花びらの拡大率//Effekseerの1単位を20cmにする
-	static constexpr float kPetalScale = 20.0f;
-
-	GameOverScene(SceneController& controller);
+	//canContinueがtrueならボスの前から始める項目を出す//ボス戦で負けたときだけtrue
+	GameOverScene(SceneController& controller, bool canContinue);
 	~GameOverScene();
 
 	void Init() override;
@@ -22,10 +16,41 @@ public:
 	void Draw() override;
 
 private:
+	//選んだときに何をするか
+	enum class Action
+	{
+		//ボスの前から始める
+		Continue,
+		//最初から始める
+		Retry,
+		//タイトルに戻る
+		Title,
+	};
+	//項目
+	struct Item
+	{
+		//表示名
+		const char* name;
+		//選んだときに何をするか
+		Action action;
+	};
+
+	//上下の入力から動かす向きを出す
+	int GetMoveDir()const;
+	//カーソルを動かす//端まで来たら反対側へ回る
+	void MoveCursor(int dir);
+	//選んでいる項目のActionを行う
+	void Decide();
+
 	//脈を打つ見出しのロゴ
 	ContinueLogoUI m_logo;
-	//点滅する案内文
-	BlinkTextUI m_guide;
+
+	//並べる項目
+	std::vector<Item> m_items;
+	//選んでいる項目の番号
+	int m_cursor = 0;
+	//選んでいる項目を指す矢印
+	MenuCursorUI m_cursorUI;
 
 	//深海の背景//文字より奥に描く
 	int m_abyssHandle = -1;
