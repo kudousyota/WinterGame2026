@@ -14,12 +14,14 @@ void SceneController::ResetScene(std::shared_ptr<Scene> scene)
 {
 	m_requestType = RequestType::Reset;
 	m_requestScene = scene;
+	m_isRequestFade = true;
 }
 
-void SceneController::ChangeScene(std::shared_ptr<Scene> scene)
+void SceneController::ChangeScene(std::shared_ptr<Scene> scene, bool isFade)
 {
 	m_requestType = RequestType::Change;
 	m_requestScene = scene;
+	m_isRequestFade = isFade;
 }
 
 void SceneController::PushScene(std::shared_ptr<Scene> scene)
@@ -68,6 +70,12 @@ void SceneController::Update()
 			ApplyRequest();
 			m_fadeFrame = kFadeFrame;
 			m_fadeState = FadeState::In;
+		}
+		else if (!m_isRequestFade)
+		{
+			//シーン側で画面を覆っているので、黒を重ねずにすぐ入れ替える
+			//新しいシーンはInitだけ済ませて、更新は次のフレームから
+			ApplyRequest();
 		}
 		else
 		{
@@ -140,4 +148,6 @@ void SceneController::ApplyRequest()
 
 	m_requestType = RequestType::None;
 	m_requestScene = nullptr;
+	//次の切り替えは指定がなければフェードする
+	m_isRequestFade = true;
 }

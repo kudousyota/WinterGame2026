@@ -24,14 +24,9 @@ namespace
 	//勝ち負けが決まってから画面を切り替えるまでのフレーム数
 	constexpr int kGameEndWaitFrame = 120;
 
-	//花びらが画面を埋めるまでのフレーム数//Effekseerで作ったときの見た目に合わせる
-	constexpr int kPetalCoverFrame = 65;
 	//ゲームオーバーで花びらを出し始めるフレーム//切り替えるときにちょうど画面が埋まるように逆算する
-	constexpr int kPetalStartFrame = kGameEndWaitFrame - kPetalCoverFrame;
-	//花びらをカメラから離して置く距離
-	constexpr float kPetalDistance = 300.0f;
-	//花びらの拡大率//Effekseerの1単位を20cmにする
-	constexpr float kPetalScale = 20.0f;
+	//花びらの大きさや埋まるまでの長さは、続きを流すGameOverSceneと合わせるのでそちらに置いている
+	constexpr int kPetalStartFrame = kGameEndWaitFrame - GameOverScene::kPetalCoverFrame;
 }
 
 GameScene::GameScene(SceneController& controller):
@@ -99,6 +94,14 @@ void GameScene::Update()
 
 	//タイマー、キャラクター、攻撃判定、カメラ、エフェクト、消えた敵の片付けまで
 	const bool isAdvanced = m_game.Update();
+
+	//花びらは出した場所に置いたままだと、ロックオンなどでカメラが動いたときに画面の真ん中からずれる
+	//カメラが決まった後に、今のカメラの正面へ置き直す
+	//(本編のカメラと演出のカメラのどちらが使われていても、DxLibに渡したカメラを見れば合う)
+	if (m_petalHandle != -1)
+	{
+		EffectManager::Instns().SetEffectInFrontOfCamera(m_petalHandle, GetCameraPosition(), GetCameraTarget(), GameOverScene::kPetalDistance);
+	}
 
 	//このフレームの戦闘で起きたことを受け取る//受け取らないとGameManagerにたまり続ける
 	//ヒットストップ中はキャラクターが止まっていてイベントは出ないので毎フレーム受け取る
@@ -185,8 +188,8 @@ void GameScene::CheckGameEnd()
 	//倒れたところを見せた後、花びらで画面を覆ってゲームオーバー画面へつなぐ
 	if (isGameOver && m_gameEndFrame == kPetalStartFrame)
 	{
-		const CameraPose pose = m_game.GetCamera().GetPose();
-		EffectManager::Instns().PlayEffectInFrontOfCamera(EffectType::GameOverPetals, pose.pos, pose.target, kPetalDistance, kPetalScale);
+		m_petalHandle = EffectManager::Instns().PlayEffectInFrontOfCamera(EffectType::GameOverPetals,
+			GetCameraPosition(), GetCameraTarget(), GameOverScene::kPetalDistance, GameOverScene::kPetalScale);
 	}
 
 	if (m_gameEndFrame < kGameEndWaitFrame) return;
@@ -194,7 +197,8 @@ void GameScene::CheckGameEnd()
 	//相打ちのときはゲームオーバーにする
 	if (isGameOver)
 	{
-		m_controller.ChangeScene(std::make_shared<GameOverScene>(m_controller));
+		//花びらで画面が埋まっているので黒のフェードはしない//続きはGameOverSceneが流す
+		m_controller.ChangeScene(std::make_shared<GameOverScene>(m_controller), false);
 	}
 	else
 	{

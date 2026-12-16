@@ -11,7 +11,8 @@ public:
 	//積まれているシーンを全部消して渡したシーンだけにする
 	void ResetScene(std::shared_ptr<Scene> scene);
 	//一番上のシーンを渡したシーンに入れ替える
-	void ChangeScene(std::shared_ptr<Scene> scene);
+	//isFadeがfalseなら黒のフェードをせずにすぐ切り替える(花びらなど、シーン側で画面を覆うとき)
+	void ChangeScene(std::shared_ptr<Scene> scene, bool isFade = true);
 	//今のシーンを残したまま、上に新しいシーンを積む
 	void PushScene(std::shared_ptr<Scene> scene);
 	//一番上のシーンを外す
@@ -54,6 +55,8 @@ private:
 	//予約されている切り替え
 	RequestType m_requestType = RequestType::None;
 	std::shared_ptr<Scene> m_requestScene;
+	//予約されている切り替えで黒のフェードをするか
+	bool m_isRequestFade = true;
 
 	FadeState m_fadeState = FadeState::None;
 	//フェードの進み具合

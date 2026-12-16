@@ -52,10 +52,16 @@ public:
 	//指定した種類と座標でエフェクトを再生する
 	//rotは各軸の回転(ラジアン。xが上下の傾き、yが水平の向き)
 	//scaleは拡大率(1単位=1cmなのでEffekseer側の大きさに合わせて拡大する)
-	int PlayEffect(EffectType type, const Vector3& pos, const Vector3& rot = Vector3(), float scale = 20.0f);
+	//startFrameを渡すと、そのフレームまで進めた状態から再生する(シーンをまたいで演出の続きを出すときに使う)
+	int PlayEffect(EffectType type, const Vector3& pos, const Vector3& rot = Vector3(), float scale = 20.0f, int startFrame = 0);
 	//カメラの正面のdistanceだけ離れたところに、カメラのほうへ向けてエフェクトを出す
 	//画面全体を覆う演出用//Effekseerで-Z方向を奥として作ったエフェクトに使う
-	int PlayEffectInFrontOfCamera(EffectType type, const Vector3& cameraPos, const Vector3& cameraTarget, float distance, float scale);
+	int PlayEffectInFrontOfCamera(EffectType type, const Vector3& cameraPos, const Vector3& cameraTarget, float distance, float scale, int startFrame = 0);
+	//再生中のエフェクトを、今のカメラの正面へ置き直す(カメラが動いても画面の真ん中に出し続ける)
+	void SetEffectInFrontOfCamera(int handle, const Vector3& cameraPos, const Vector3& cameraTarget, float distance);
+	//再生中のエフェクトを1つだけ描画する(UIの上下に分けて重ねたいときに使う)
+	//-1や再生が終わったハンドルを渡したときは何もしない
+	void DrawEffect(int handle);
 	//個別でエフェクトを停止する
 	//止めた後、渡したハンドルを-1にする。-1を渡したときは何もしない
 	void StopEffect(int& handle);

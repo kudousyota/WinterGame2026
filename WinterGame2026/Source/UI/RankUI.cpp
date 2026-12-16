@@ -5,6 +5,7 @@
 #include "../Color.h"
 #include "../Game.h"
 #include <iterator>
+#include <algorithm>
 
 namespace
 {
@@ -28,6 +29,10 @@ namespace
 	constexpr unsigned int kBackColor = 0x303030;
 	//中身の文字の色//D C B A S SSの順//上のランクほど派手にする
 	constexpr unsigned int kFillColors[] = { Color::kLightGray, Color::kCyan, Color::kGreen, Color::kPurple, Color::kGold, Color::kRed };
+
+	//攻撃を当てて点数が入ったら出す//出るときは素早く、消えるときはゆっくり
+	constexpr float kFadeInFrame = 8.0f;
+	constexpr float kFadeOutFrame = 30.0f;
 }
 
 //文字を描いた画像を作る//作った画像のハンドルを返す
@@ -68,6 +73,8 @@ void RankUI::Init()
 	m_x = kBaseX;
 	m_y = kBaseY;
 	m_isVisible = true;
+	//最初は点数がないので出さない
+	m_alpha = 0.0f;
 
 	//ランクごとに同じ文字を色違いで2枚作る//画像の配列はランクと同じ順番に並んでいる
 	for (int i = 0; i < static_cast<int>(m_fillHandles.size()); i++)
@@ -82,11 +89,25 @@ void RankUI::Init()
 
 void RankUI::Update(Input& input)
 {
+	//点数があるうちは出し、0まで減ったら消していく
+	if (m_pRank->HasScore())
+	{
+		m_alpha = (std::min)(m_alpha + 1.0f / kFadeInFrame, 1.0f);
+	}
+	else
+	{
+		m_alpha = (std::max)(m_alpha - 1.0f / kFadeOutFrame, 0.0f);
+	}
 }
 
 void RankUI::Draw()
 {
 	if (!m_isVisible) return;
+	//消えきっている
+	if (m_alpha <= 0.0f) return;
+
+	//ここから下はすべて今の濃さで描く
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(255 * m_alpha));
 
 	//今のランクの番号//画像の配列の添字に使う
 	const int rank = static_cast<int>( m_pRank->GetRank());
@@ -117,4 +138,7 @@ void RankUI::Draw()
 	DrawBox(left, top, right, bottom, Color::kGray, false);
 	//中身
 	DrawBox(left, top, fillRight, bottom, Color::kPurple, true);
+
+	//濃さを戻す//戻さないとこの後のUIまで薄くなる
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }

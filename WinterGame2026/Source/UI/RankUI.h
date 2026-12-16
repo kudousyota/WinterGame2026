@@ -24,4 +24,7 @@ private:
 	std::array<int, static_cast<int>(BattleRank::Rank::Max)> m_backHandles = {};
 	//ランクごとの中身の画像//明るい文字//溜まった部分を見せる
 	std::array<int, static_cast<int>(BattleRank::Rank::Max)> m_fillHandles = {};
+	//表示の濃さ//0で見えない、1で普通
+	//点数が入ったら濃くし、0まで減ったら薄くして消す
+	float m_alpha = 0.0f;
 };

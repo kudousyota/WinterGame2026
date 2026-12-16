@@ -30,6 +30,8 @@ private:
 	int m_frameCount;
 	//勝ち負けが決まってから経ったフレーム数
 	int m_gameEndFrame = 0;
+	//ゲームオーバーへつなぐ花びら//カメラが動いても画面の真ん中に出し続ける
+	int m_petalHandle = -1;
 
 	//本編とチュートリアルで共通のゲームの中身
 	GameManager m_game;

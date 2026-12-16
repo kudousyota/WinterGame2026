@@ -29,6 +29,8 @@ public:
 	Rank GetRank()const;
 	//今のランクの区間の中でどこまで進んだか//0から1
 	float GetGaugeRate()const;
+	//点数が入っているか//0まで減ったらfalse//UIを出すかどうかに使う
+	bool HasScore()const { return m_score > 0.0f; }
 
 private:
 	//点数を足して、減り始めるまでの猶予を最初からにする

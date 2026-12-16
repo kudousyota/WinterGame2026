@@ -5,7 +5,8 @@ class Effect
 public:
 	//rotは各軸の回転(ラジアン)。キャラクターの向きに合わせたいときに渡す
 	//scaleはEffekseer側の1単位を何cmにするか
-	void Play(int resourceHandle, const Vector3& pos, const Vector3& rot, float scale);
+	//startFrameを渡すと、そのフレームまで進めた状態から再生する
+	void Play(int resourceHandle, const Vector3& pos, const Vector3& rot, float scale, int startFrame = 0);
 
 	void Stop();
 	void Update();

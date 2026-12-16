@@ -101,13 +101,23 @@ void EffectManager::Draw()
     DrawEffekseer3D();
 }
 
+void EffectManager::DrawEffect(int handle)
+{
+    if (handle == -1) return;
+    //再生が終わったものは描かない//0が再生中
+    if (IsEffekseer3DEffectPlaying(handle) != 0) return;
+    DrawEffekseer3D_Begin();
+    DrawEffekseer3D_Draw(handle);
+    DrawEffekseer3D_End();
+}
+
 //指定した種類と座標でエフェクトを再生する
-int EffectManager::PlayEffect(EffectType type, const Vector3& pos, const Vector3& rot, float scale)
+int EffectManager::PlayEffect(EffectType type, const Vector3& pos, const Vector3& rot, float scale, int startFrame)
 {
     //指定したエフェクトのインスタンスを取得
     auto effect = std::make_unique<Effect>();
     //対応するリソースハンドルを使って指定座標で再生する
-    effect->Play(GetResourceHandle(type), pos, rot, scale);
+    effect->Play(GetResourceHandle(type), pos, rot, scale, startFrame);
     //再生中のエフェクトのハンドルを返す
     int handle = effect->GetPlayingHandle();
 
@@ -117,20 +127,40 @@ int EffectManager::PlayEffect(EffectType type, const Vector3& pos, const Vector3
     return handle;
 }
 
-int EffectManager::PlayEffectInFrontOfCamera(EffectType type, const Vector3& cameraPos, const Vector3& cameraTarget, float distance, float scale)
+namespace
 {
-    //カメラが見ている向き
-    const Vector3 forward = (cameraTarget - cameraPos).Normalize();
-    const Vector3 pos = cameraPos + forward * distance;
+    //カメラの正面のdistanceだけ離れた位置と、エフェクトの+Zをカメラのほうへ向ける回転を出す
+    //こうするとEffekseerで-Zに置いた背景がカメラから見て奥になる
+    void CalcInFrontOfCamera(const Vector3& cameraPos, const Vector3& cameraTarget, float distance, Vector3& pos, Vector3& rot)
+    {
+        //カメラが見ている向き
+        const Vector3 forward = (cameraTarget - cameraPos).Normalize();
+        pos = cameraPos + forward * distance;
 
-    //エフェクトの+Zをカメラのほうへ向ける//こうするとEffekseerで-Zに置いた背景がカメラから見て奥になる
-    //回し方はブレスと同じで、xが上下の傾き、yが水平の向き
-    const Vector3 toCamera = forward * -1.0f;
+        //回し方はブレスと同じで、xが上下の傾き、yが水平の向き
+        const Vector3 toCamera = forward * -1.0f;
+        rot = Vector3();
+        rot.x = asinf(toCamera.y);
+        rot.y = atan2f(-toCamera.x, -toCamera.z);
+    }
+}
+
+int EffectManager::PlayEffectInFrontOfCamera(EffectType type, const Vector3& cameraPos, const Vector3& cameraTarget, float distance, float scale, int startFrame)
+{
+    Vector3 pos;
     Vector3 rot;
-    rot.x = asinf(toCamera.y);
-    rot.y = atan2f(-toCamera.x, -toCamera.z);
+    CalcInFrontOfCamera(cameraPos, cameraTarget, distance, pos, rot);
+    return PlayEffect(type, pos, rot, scale, startFrame);
+}
 
-    return PlayEffect(type, pos, rot, scale);
+void EffectManager::SetEffectInFrontOfCamera(int handle, const Vector3& cameraPos, const Vector3& cameraTarget, float distance)
+{
+    if (handle == -1) return;
+    Vector3 pos;
+    Vector3 rot;
+    CalcInFrontOfCamera(cameraPos, cameraTarget, distance, pos, rot);
+    SetPosPlayingEffekseer3DEffect(handle, pos.x, pos.y, pos.z);
+    SetRotationPlayingEffekseer3DEffect(handle, rot.x, rot.y, rot.z);
 }
 
 void EffectManager::StopEffect(int& handle)
@@ -161,6 +191,15 @@ void EffectManager::StopAll()
     }
     //即時にリストからも削除する
     m_effects.clear();
+
+    //止めたエフェクトもEffekseerが次に更新するまでは描画の一覧に残っていて、
+    //次のシーンで更新より先に描画すると1フレームだけ映ってしまう
+    //残りを全部止めてから、時間を進めずに更新して一覧から外しておく
+    auto manager = GetEffekseer3DManager();
+    //アプリの終わりにEffekseerを片付けた後で呼ばれたときは何もしない
+    if (manager == nullptr) return;
+    manager->StopAllEffects();
+    manager->Update(0.0f);
 }
 
 void EffectManager::SetEffectPos(int handle, const Vector3& pos)
