@@ -2,6 +2,7 @@
 #include "../../DataLoader/DataManager.h"
 #include "../../DataLoader/AttackData.h"
 #include <algorithm>
+#include <cassert>
 Character::Character()
 {
 }
@@ -127,7 +128,11 @@ void Character::ChangeState(std::unique_ptr<StateBase> nextState)
 
 StateBase::StateKind Character::GetStateKind() const
 {
-	return m_pState->GetKind();
+	//Initの直後はステートが予約されているだけで、まだ最初のUpdateStateが来ていない
+	//そのときは予約中のステートの種類を返す
+	const StateBase* state = m_pState ? m_pState.get() : m_pNextState.get();
+	assert(state && "ステートが一度も設定されていない");
+	return state->GetKind();
 }
 
 void Character::UpdateState()
