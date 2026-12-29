@@ -1,5 +1,6 @@
 ﻿#include "SoundManager.h"
 #include <DxLib.h>
+#include <algorithm>
 #include <cassert>
 #include <iterator>
 #include <string>
@@ -79,7 +80,6 @@ void SoundManager::Load()
 		assert(handle != -1 && "サウンドの読み込みに失敗した");
 		if (handle == -1) continue;
 
-		ChangeVolumeSoundMem(info.volume, handle);
 		sound.handles.push_back(handle);
 
 		//同じ音を重ねて鳴らすために複製する//ストリーミングの音は複製できない
@@ -88,12 +88,13 @@ void SoundManager::Load()
 		{
 			const int copyHandle = DuplicateSoundMem(handle);
 			if (copyHandle == -1) break;
-			ChangeVolumeSoundMem(info.volume, copyHandle);
 			sound.handles.push_back(copyHandle);
 		}
 	}
 	//ほかの所で読み込むときのために元に戻す
 	SetCreateSoundDataType(DX_SOUNDDATATYPE_MEMNOPRESS);
+	//音量は段階から決める//起動前に段階を変えていてもここで反映される
+	ApplyVolume();
 }
 
 void SoundManager::Terminate()
@@ -144,4 +145,54 @@ void SoundManager::StopBGM()
 		StopSoundMem(sound.handles[0]);
 	}
 	m_currentBgm = SoundType::Max;
+}
+
+void SoundManager::SetBgmVolume(int volume)
+{
+	//0から最大までに収める
+	m_bgmVolume = std::clamp(volume, 0, m_maxVolume);
+	ApplyVolume();
+}
+
+void SoundManager::SetSeVolume(int volume)
+{
+	m_seVolume = std::clamp(volume, 0, m_maxVolume);
+	ApplyVolume();
+}
+
+int SoundManager::GetBgmVolume() const
+{
+	return m_bgmVolume;
+}
+
+int SoundManager::GetSeVolume() const
+{
+	return m_seVolume;
+}
+
+int SoundManager::GetMaxVolume() const
+{
+	return m_maxVolume;
+}
+
+int SoundManager::CalcVolume(int index) const
+{
+	const SoundInfo& info = kSoundInfos[index];
+	//BGMかSEかで掛ける段階を変える
+	const int level = info.isBgm ? m_bgmVolume : m_seVolume;
+	//先に掛けてから割る//先に割るとintなので0か1になる
+	return info.volume * level / m_maxVolume;
+}
+
+void SoundManager::ApplyVolume()
+{
+	for (int i = 0; i < static_cast<int>(SoundType::Max); ++i)
+	{
+		const int volume = CalcVolume(i);
+		//複製したハンドルも全部同じ音量にする//読み込めなかった音は空なので回らない
+		for (int handle : m_sounds[i].handles)
+		{
+			ChangeVolumeSoundMem(volume, handle);
+		}
+	}
 }

@@ -36,8 +36,11 @@ bool StageCollision::Resolve(Character& character, int stagehandle)
 
 	if (isHit && !isRising && canLand)
 	{
+		//地面に立たせる
 		pos.y = groundY;
+		//着地したらY方向の速度は0にする
 		velocity.y = 0.0f;
+		//地面の法線を向きに反映する
 		character.SetPosition(pos);
 		character.SetVelocity(velocity);
 		character.SetGround(true);

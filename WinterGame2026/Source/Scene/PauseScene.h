@@ -13,6 +13,8 @@ public:
 		Resume,
 		Stage1,
 		Select,
+		//音量を変える画面を上に積む
+		Option,
 	};
 	//項目
 	struct Item

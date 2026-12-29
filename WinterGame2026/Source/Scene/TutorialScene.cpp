@@ -146,6 +146,7 @@ void TutorialScene::OpenPauseMenu()
 	{
 		items.push_back({ "ステージ1へ", PauseScene::Action::Stage1 });
 	}
+	items.push_back({ "オプション", PauseScene::Action::Option });
 	items.push_back({ "セレクトに戻る", PauseScene::Action::Select });
 
 	//続けるを選んでおく//うっかり決定しても戻るだけで済む

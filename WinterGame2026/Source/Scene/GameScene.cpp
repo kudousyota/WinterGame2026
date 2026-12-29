@@ -236,6 +236,7 @@ void GameScene::OpenPauseMenu()
 		std::vector<PauseScene::Item>{
 			{ "続ける", PauseScene::Action::Resume },
 			{ "やり直す", PauseScene::Action::Stage1 },
+			{ "オプション", PauseScene::Action::Option },
 			{ "セレクトに戻る", PauseScene::Action::Select },
 		}, 0));
 }

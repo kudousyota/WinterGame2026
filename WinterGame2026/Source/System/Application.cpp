@@ -81,9 +81,6 @@ bool Application::Init()
 	SoundManager::Instance().Load();
 	//フォントのロード
 	FontManager::Instance().LoadFont();
-	//背景色を設定(ここでRGBを変更すれば背景色を変えれる)
-	//薄い青
-	//SetBackgroundColor(100, 150, 255);
 	//黒
 	SetBackgroundColor(0, 0, 0);
 
@@ -95,7 +92,7 @@ void Application::Run()
 	Input::Instance();
 	SceneController controller;
 	//タイトルから始める
-	//(切り替えは予約なので、最初のUpdateでInitが呼ばれる)
+	//切り替えは予約だから最初のUpdateでInitが呼ばれる
 	controller.ChangeScene(std::make_shared<TitleScene>(controller));
 
 
@@ -112,7 +109,8 @@ void Application::Run()
 
 		controller.Update();
 		controller.Draw();
-
+		
+		//escキーで終了
 		if (CheckHitKey(KEY_INPUT_ESCAPE))
 		{
 			break;

@@ -2,6 +2,7 @@
 #include "DxLib.h"
 #include "SceneController.h"
 #include "SelectScene.h"
+#include "OptionScene.h"
 #include "../System/Input.h"
 #include "../System/SoundManager.h"
 #include "../Common/FontManager.h"
@@ -158,7 +159,8 @@ void TitleScene::Decide()
 		m_controller.ChangeScene(std::make_shared<SelectScene>(m_controller));
 		break;
 	case Menu::Option:
-		//オプション画面はまだない今は音だけ鳴らす
+		//タイトルの上に積む//閉じるとタイトルに戻る
+		m_controller.PushScene(std::make_shared<OptionScene>(m_controller));
 		break;
 	case Menu::Exit:
 		Application::GetInstance().RequestExit();

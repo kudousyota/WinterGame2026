@@ -4,6 +4,7 @@
 #include "SceneController.h"
 #include "SelectScene.h"
 #include "GameScene.h"
+#include "OptionScene.h"
 #include "../System/Input.h"
 #include "../System/SoundManager.h"
 #include "../Common/FontManager.h"
@@ -95,6 +96,10 @@ void PauseScene::Decide()
 		break;
 	case Action::Select:
 		m_controller.ResetScene(std::make_shared<SelectScene>(m_controller));
+		break;
+	case Action::Option:
+		//ポーズの上に積む//閉じるとポーズに戻る
+		m_controller.PushScene(std::make_shared<OptionScene>(m_controller));
 		break;
 	default:
 		break;
