@@ -145,6 +145,7 @@
   <ItemGroup>
     <ClCompile Include="Source\System\BattleRank.cpp" />
     <ClCompile Include="Source\System\Score.cpp" />
+    <ClCompile Include="Source\System\OptionData.cpp" />
     <ClCompile Include="Source\System\SoundManager.cpp" />
     <ClCompile Include="Source\Scene\PauseScene.cpp" />
     <ClCompile Include="Source\Scene\OptionScene.cpp" />
@@ -244,6 +245,7 @@
     <ClInclude Include="Source\System\ClearResult.h" />
     <ClInclude Include="Source\System\BattleRank.h" />
     <ClInclude Include="Source\System\Score.h" />
+    <ClInclude Include="Source\System\OptionData.h" />
     <ClInclude Include="Source\System\SoundManager.h" />
     <ClInclude Include="Source\Scene\PauseScene.h" />
     <ClInclude Include="Source\Scene\OptionScene.h" />

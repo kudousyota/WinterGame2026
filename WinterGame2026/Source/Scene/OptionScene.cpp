@@ -5,6 +5,7 @@
 #include "SceneController.h"
 #include "../System/Input.h"
 #include "../System/SoundManager.h"
+#include "../System/OptionData.h"
 #include "../Common/FontManager.h"
 #include "../Game.h"
 #include "../Color.h"
@@ -12,7 +13,7 @@
 namespace
 {
 	//後ろの画面を暗くする濃さ//ポーズの上にも重なるのでポーズより濃くする
-	constexpr int kBackAlpha = 200;
+	constexpr int kBackAlpha = 230;
 
 	//見出し
 	constexpr int kTitleFontSize = 56;
@@ -20,18 +21,22 @@ namespace
 
 	//項目
 	constexpr int kItemFontSize = 40;
-	constexpr int kItemStartY = 360;
-	constexpr int kItemSpacing = 100;
+	constexpr int kItemStartY = 310;
+	constexpr int kItemSpacing = 70;
 	//項目名の左端
-	constexpr int kLabelLeft = 620;
+	constexpr int kLabelLeft = 250;
+	//一番長い項目名の幅//矢印の位置を決めるのに使う
+	constexpr int kLabelWidth = 200;
 	//選んでいる項目の拡大率
 	constexpr float kSelectedScale = 1.2f;
 
-	//音量の目盛り
-	constexpr int kBarLeft = 860;
+	//段階の目盛り
+	constexpr int kBarLeft = 490;
 	constexpr int kBarCellWidth = 36;
 	constexpr int kBarCellHeight = 28;
 	constexpr int kBarCellSpace = 8;
+	//文字は中心より少し下に見えるので、目盛りも下げて高さをそろえる
+	constexpr int kBarOffsetY = 5;
 	//目盛りの右に段階の数字を出す
 	constexpr int kBarValueSpace = 40;
 
@@ -40,6 +45,8 @@ namespace
 	{
 		"BGM",
 		"SE",
+		"カメラ感度",
+		"画面モード",
 		"戻る",
 	};
 	constexpr int kItemNum = static_cast<int>(std::size(kItemNames));
@@ -70,7 +77,7 @@ void OptionScene::Update()
 		Close();
 		return;
 	}
-	//決定は戻るのときだけ閉じる//音量の項目は左右で変える
+	//決定は戻るのときだけ閉じる//ほかの項目は左右で変える
 	if (input.IsTriggered("ok") && static_cast<Item>(m_cursor) == Item::Back)
 	{
 		SoundManager::Instance().PlaySE(SoundType::Ok);
@@ -79,7 +86,7 @@ void OptionScene::Update()
 	}
 
 	MoveCursor(GetMoveDir());
-	ChangeVolume(GetChangeDir());
+	ChangeValue(GetChangeDir());
 }
 
 int OptionScene::GetMoveDir() const
@@ -109,10 +116,11 @@ void OptionScene::MoveCursor(int dir)
 	SoundManager::Instance().PlaySE(SoundType::Cursor);
 }
 
-void OptionScene::ChangeVolume(int dir)
+void OptionScene::ChangeValue(int dir)
 {
 	if (dir == 0) return;
 	auto& sound = SoundManager::Instance();
+	auto& option = OptionData::Instance();
 
 	switch (static_cast<Item>(m_cursor))
 	{
@@ -122,6 +130,13 @@ void OptionScene::ChangeVolume(int dir)
 		break;
 	case Item::Se:
 		sound.SetSeVolume(sound.GetSeVolume() + dir);
+		break;
+	case Item::Camera:
+		option.SetCameraLevel(option.GetCameraLevel() + dir);
+		break;
+	case Item::Screen:
+		//2つしかないので左右どちらでも切り替える
+		option.SetFullScreen(!option.IsFullScreen());
 		break;
 	default:
 		//戻るは左右で何もしない
@@ -133,13 +148,13 @@ void OptionScene::ChangeVolume(int dir)
 
 void OptionScene::Close()
 {
+	OptionData::Instance().Save();
 	m_controller.PopScene();
 }
 
 void OptionScene::Draw()
 {
 	auto& font = FontManager::Instance();
-	auto& sound = SoundManager::Instance();
 	const int centerX = Game::kScreenWidth / 2;
 
 	//後ろの画面を暗くして文字を読みやすくする
@@ -157,7 +172,7 @@ void OptionScene::Draw()
 		const unsigned int color = isSelected ? Color::kPurple : Color::kWhite;
 		const Item item = static_cast<Item>(i);
 
-		//戻るは真ん中に出す//音量の項目は左に名前を出して右に目盛りを出す
+		//戻るは真ん中に出す//ほかの項目は左に名前を出して右に値を出す
 		int textCenterX = centerX;
 		if (item == Item::Back)
 		{
@@ -173,10 +188,9 @@ void OptionScene::Draw()
 		else
 		{
 			font.DrawLeftText(kLabelLeft, y, kItemNames[i], color, kItemFontSize, Color::kBlack);
-			textCenterX = kLabelLeft + font.GetTextWidth(kItemNames[i], kItemFontSize) / 2;
-
-			const int level = (item == Item::Bgm) ? sound.GetBgmVolume() : sound.GetSeVolume();
-			DrawVolumeBar(kBarLeft, y, level, isSelected);
+			DrawValue(item, y, isSelected);
+			//名前の長さが違っても矢印の位置をそろえる
+			textCenterX = kLabelLeft + kLabelWidth / 2;
 		}
 
 		//選んでいる項目は左に矢印を付ける//色だけに頼らない
@@ -188,10 +202,37 @@ void OptionScene::Draw()
 	}
 }
 
-void OptionScene::DrawVolumeBar(int left, int centerY, int level, bool isSelected) const
+void OptionScene::DrawValue(Item item, int y, bool isSelected) const
 {
-	const int maxLevel = SoundManager::Instance().GetMaxVolume();
-	const int top = centerY - kBarCellHeight / 2;
+	const auto& sound = SoundManager::Instance();
+	const auto& option = OptionData::Instance();
+
+	switch (item)
+	{
+	case Item::Bgm:
+		DrawLevelBar(kBarLeft, y, sound.GetBgmVolume(), sound.GetMaxVolume(), isSelected);
+		break;
+	case Item::Se:
+		DrawLevelBar(kBarLeft, y, sound.GetSeVolume(), sound.GetMaxVolume(), isSelected);
+		break;
+	case Item::Camera:
+		DrawLevelBar(kBarLeft, y, option.GetCameraLevel(), option.GetMaxCameraLevel(), isSelected);
+		break;
+	case Item::Screen:
+	{
+		const char* const text = option.IsFullScreen() ? "フルスクリーン" : "ウィンドウ";
+		const unsigned int color = isSelected ? Color::kPurple : Color::kWhite;
+		FontManager::Instance().DrawLeftText(kBarLeft, y, text, color, kItemFontSize, Color::kBlack);
+		break;
+	}
+	default:
+		break;
+	}
+}
+
+void OptionScene::DrawLevelBar(int left, int centerY, int level, int maxLevel, bool isSelected) const
+{
+	const int top = centerY - kBarCellHeight / 2 + kBarOffsetY;
 	const int bottom = top + kBarCellHeight;
 	//選んでいる項目は目盛りも同じ色にしてどれを変えているか分かるようにする
 	const unsigned int onColor = isSelected ? Color::kPurple : Color::kWhite;

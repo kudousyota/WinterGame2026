@@ -5,6 +5,7 @@
 #include "CameraSetting.h"
 #include "../System/StageCollision.h"
 #include "../System/Input.h"
+#include "../System/OptionData.h"
 #include "../Math/MathUtil.h"
 
 namespace
@@ -233,9 +234,11 @@ void Camera::SyncFromPose(const CameraPose& pose)
 void Camera::UpdateFreeAngle()
 {
 	auto& input = Input::Instance();
-	m_yaw += input.GetStickRX() * kRotSpeedYaw;
+	//オプションのカメラ感度を掛ける
+	const float rate = OptionData::Instance().GetCameraRate();
+	m_yaw += input.GetStickRX() * kRotSpeedYaw * rate;
 	//スティックを上に倒すとカメラが下から見上げる
-	m_pitch += input.GetStickRY() * kRotSpeedPitch;
+	m_pitch += input.GetStickRY() * kRotSpeedPitch * rate;
 	if (input.IsRightStickActive())
 	{
 		m_noInputFrame = 0;

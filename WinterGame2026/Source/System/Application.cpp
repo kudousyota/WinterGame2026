@@ -11,6 +11,7 @@
 #include "../DataLoader/DataManager.h"
 #include "../Effect/EffectManager.h"
 #include "SoundManager.h"
+#include "OptionData.h"
 #include "EffekseerForDXLib.h"
 
 
@@ -36,8 +37,13 @@ bool Application::Init()
 	//Log.txtを出力しない
 	SetOutApplicationLogValidFlag(false);
 
+	//保存した設定を読み込む//画面モードを決めるので一番先に行う
+	OptionData::Instance().Load();
+
+	//フルスクリーンは枠のないウィンドウを画面いっぱいに広げる//切り替えが速い
+	SetFullScreenResolutionMode(DX_FSRESOLUTIONMODE_BORDERLESS_WINDOW);
 	//ウィンドウモード設定
-	ChangeWindowMode(true);
+	ChangeWindowMode(!OptionData::Instance().IsFullScreen());
 	//タイトル変更
 	SetMainWindowText("KudoNetta2");
 	//画面のサイズ変更
@@ -127,6 +133,8 @@ void Application::Run()
 
 void Application::Terminate()
 {
+	//オプションを開いたまま終了しても設定が残るようにする
+	OptionData::Instance().Save();
 	//サウンドの解放//DxLib_Endより前に行う
 	SoundManager::Instance().Terminate();
 	//フォントの解放
