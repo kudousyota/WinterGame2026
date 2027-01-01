@@ -154,6 +154,7 @@
     <ClCompile Include="Source\Game\Character\Enemy\State\EnemyStateStun.cpp" />
     <ClCompile Include="Source\Game\Character\Enemy\State\EnemyStateRoar.cpp" />
     <ClCompile Include="Source\Game\Gate.cpp" />
+    <ClCompile Include="Source\Game\Pillar.cpp" />
     <ClCompile Include="Source\Game\Character\Enemy\EnemySpawner.cpp" />
     <ClCompile Include="Source\Game\Character\Enemy\State\EnemyStateObserve.cpp" />
     <ClCompile Include="Source\Game\Character\Enemy\State\EnemyStateRetreat.cpp" />
@@ -254,6 +255,7 @@
     <ClInclude Include="Source\Game\Character\Enemy\State\EnemyStateStun.h" />
     <ClInclude Include="Source\Game\Character\Enemy\State\EnemyStateRoar.h" />
     <ClInclude Include="Source\Game\Gate.h" />
+    <ClInclude Include="Source\Game\Pillar.h" />
     <ClInclude Include="Source\Game\Character\Enemy\EnemySpawner.h" />
     <ClInclude Include="Source\Game\Character\Enemy\State\EnemyStateObserve.h" />
     <ClInclude Include="Source\Game\Character\Enemy\State\EnemyStateRetreat.h" />

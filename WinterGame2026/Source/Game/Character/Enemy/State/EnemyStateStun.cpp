@@ -5,7 +5,7 @@
 
 namespace
 {
-	//壁から跳ね返る距離
+	//柱から跳ね返る距離
 	constexpr float kBounceDistance = 150.0f;
 	//跳ね返りにかけるフレーム数
 	constexpr float kBounceFrame = 15.0f;
@@ -45,8 +45,8 @@ void EnemyStateStun::Update()
 
 	m_frame += m_enemy.GetTimeScale();
 
-	//最初の少しの間だけ壁から跳ね返る
-	//向きは変えないので、壁を向いたまま背中の弱点がプレイヤー側に出る
+	//最初の少しの間だけ柱から跳ね返る
+	//向きは変えないので、柱を向いたまま背中の弱点がプレイヤー側に出る
 	const float t = std::clamp(m_frame / kBounceFrame, 0.0f, 1.0f);
 	const float move = (EaseOut(t) - EaseOut(m_prevT)) * kBounceDistance;
 	m_enemy.SetPosition(m_enemy.GetPos() + m_bounceDir * move);

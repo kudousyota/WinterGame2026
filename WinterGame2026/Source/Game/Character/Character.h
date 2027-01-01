@@ -189,6 +189,9 @@ public:
 	//壁に当たったか
 	void SetHitWall(bool isHit) { m_isHitWall = isHit; }
 	bool IsHitWall()const { return m_isHitWall; }
+	//ボスの広場の柱に当たったか
+	void SetHitPillar(bool isHit) { m_isHitPillar = isHit; }
+	bool IsHitPillar()const { return m_isHitPillar; }
 #ifdef _DEBUG
 	//デバッグ表示用のステート情報
 	std::string GetDebugStateText()const;
@@ -256,6 +259,7 @@ protected:
 	bool m_isJustDodgeWindow = false;
 	//壁に当たったか
 	bool m_isHitWall = false;
+	bool m_isHitPillar = false;
 
 	//体の大きさ、当たり判定
 	//身長

@@ -47,7 +47,7 @@ public:
 	const std::string& GetGetUpAnimName()const { return m_getUpAnimName; }
 	//突進中の走りのアニメーション(設定していなければ移動のアニメーションを使う)
 	const std::string& GetChargeRunAnimName()const { return m_chargeRunAnimName.empty() ? m_moveAnimName : m_chargeRunAnimName; }
-	//壁に激突してふらつくアニメーション
+	//柱に激突してふらつくアニメーション
 	const std::string& GetStunAnimName()const { return m_stunAnimName; }
 	//叫ぶアニメーション(空なら叫ばない)
 	const std::string& GetRoarAnimName()const { return m_roarAnimName; }
@@ -178,7 +178,7 @@ protected:
 	std::string m_getUpAnimName;
 	//突進中の走りのアニメーション(空なら移動のアニメーションを使う)
 	std::string m_chargeRunAnimName;
-	//壁に激突してふらつくアニメーション
+	//柱に激突してふらつくアニメーション
 	std::string m_stunAnimName;
 	//叫ぶアニメーション(空なら叫ばない)
 	std::string m_roarAnimName;

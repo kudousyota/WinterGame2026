@@ -68,13 +68,18 @@ void EnemyStateCharge::Update()
 		{
 			StartCharge();
 		}
-		else if (m_enemy.IsHitWall())
+		else if (m_enemy.IsHitPillar())
 		{
-			//前のフレームに壁に当たっていたら、激突してふらつく
-			//走り始めたフレームは溜めている間の結果なので見ない//壁を背にして溜めていたときにすぐ止まらないように
+			//前のフレームに柱に当たっていたら、激突してふらつく
+			//走り始めたフレームは溜めている間の結果なので見ない//柱を背にして溜めていたときにすぐ止まらないように
 			//跳ね返るのは突進と逆の向き
 			m_enemy.ChangeState(std::make_unique<EnemyStateStun>(m_enemy, m_chargeDir * -1.0f));
 			return;
+		}
+		else if (m_enemy.IsHitWall())
+		{
+			//壁ではふらつかずに止まるだけ//走り終わりまで進める
+			m_frame = static_cast<float>(m_info.moveEndFrame);
 		}
 
 		//壁で止まったときは走り終わりに移っているので進まない

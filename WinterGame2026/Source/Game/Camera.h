@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include <optional>
+#include <vector>
 #include "../Math/Vector3.h"
 #include "CameraPose.h"
 
@@ -15,6 +16,8 @@ public:
 
 	//めり込み判定に使うステージのモデル
 	void SetStageHandle(int handle) { m_stageHandle = handle; }
+	//ステージのほかにカメラをさえぎるモデル//柱など
+	void SetObstacleHandles(const std::vector<int>& handles) { m_obstacleHandles = handles; }
 	//カメラを引くかどうか
 	void SetPull(bool isPull) { m_isPull = isPull; }
 	//カメラを揺らす
@@ -87,6 +90,8 @@ private:
 
 	//ステージのモデル
 	int m_stageHandle = -1;
+	//ステージのほかにカメラをさえぎるモデル
+	std::vector<int> m_obstacleHandles;
 
 	//カメラシェイクの強さ
 	float m_shakePower = 0.0f;

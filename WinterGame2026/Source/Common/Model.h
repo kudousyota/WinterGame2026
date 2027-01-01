@@ -24,6 +24,9 @@ public:
 	int CreatWarrokModel() const { return MV1DuplicateModel(m_warrokBaseHandle); }
 	int CreatGoblinModel() const { return MV1DuplicateModel(m_goblinBaseHandle); }
 	int CreateGateModel() const { return MV1DuplicateModel(m_gateBaseHandle); }
+	int CreatePillarModel() const { return MV1DuplicateModel(m_pillarBaseHandle); }
+	//柱の当たり判定用のモデル//描画しない
+	int CreatePillarCollModel() const { return MV1DuplicateModel(m_pillarCollBaseHandle); }
 	//ベースモデルをすべて解放する
 	void ReleseAll();
 
@@ -33,5 +36,7 @@ private:
 	int m_warrokBaseHandle = -1;
 	int m_goblinBaseHandle = -1;
 	int m_gateBaseHandle = -1;
+	int m_pillarBaseHandle = -1;
+	int m_pillarCollBaseHandle = -1;
 };
 

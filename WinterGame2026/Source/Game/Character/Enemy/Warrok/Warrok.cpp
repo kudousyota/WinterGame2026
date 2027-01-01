@@ -13,7 +13,7 @@ namespace
 	const char* const kMoveAnimName = "Warrok|Run";
 	//突進中の走り(前かがみの全力疾走)
 	const char* const kChargeRunAnimName = "Warrok|ChargeRun";
-	//壁に激突したときのふらつき
+	//柱に激突したときのふらつき
 	const char* const kStunAnimName = "Warrok|Stun";
 	//死亡のアニメーション
 	const char* const kDeathAnimName = "Warrok|FlyingBackDeath";

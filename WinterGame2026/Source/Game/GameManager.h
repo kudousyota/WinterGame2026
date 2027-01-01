@@ -8,6 +8,7 @@
 #include "BossCutscene.h"
 #include "Stage.h"
 #include "Gate.h"
+#include "Pillar.h"
 #include "Character/Enemy/EnemyManager.h"
 #include "../System/CollisionManager.h"
 #include "../System/ProjectileManager.h"
@@ -148,6 +149,8 @@ private:
 	EnemyManager m_enemyManager;
 	//戦闘中だけ閉じる壁
 	Gate m_gate;
+	//ボスの広場の柱
+	Pillar m_pillar;
 
 	//シーンに渡す戦闘のイベント
 	std::vector<BattleEvent> m_battleEvents;

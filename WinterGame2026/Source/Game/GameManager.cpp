@@ -90,12 +90,19 @@ void GameManager::Init(Stage::Type stageType, int maxGateNum, const Vector3& pla
 	//ゲートの初期化
 	m_gate.Init(maxGateNum);
 
+	//柱はボスの広場がある神殿にだけ立てる
+	if (stageType == Stage::Type::Temple)
+	{
+		m_pillar.Init();
+	}
+
 	//射影//視野角と映る距離の設定もカメラが行う
 	m_pCamera = std::make_shared<Camera>();
 	//プレイヤーの背中側から見るように、正面の向きを渡す
 	m_pCamera->Init(m_pPlayer->GetCameraTarget(), m_pPlayer->GetForward());
 	//地形とのめり込み判定に使うステージを渡す
 	m_pCamera->SetStageHandle(m_pStage->GetCollisionHandle());
+	m_pCamera->SetObstacleHandles(m_pillar.GetCollisionHandles());
 
 	//画面の歪み
 	m_distortion.Init();
@@ -164,11 +171,14 @@ void GameManager::UpdateWorld()
 	for (Character* character : GetAllCharacters())
 	{
 		//ゲートとステージのどちらの壁に当たっても壁に当たったことにする
-		//両方から押し出したいので、||でつながずに別々に呼ぶ
+		//全部から押し出したいので、||でつながずに別々に呼ぶ
 		const bool isHitGate = m_gate.ResolveWall(*character);
+		const bool isHitPillar = m_pillar.ResolveWall(*character);
 		const bool isHitStage = StageCollision::Resolve(*character, m_pStage->GetCollisionHandle());
 		//次のフレームのUpdateで、ステートがこの結果を見る
 		character->SetHitWall(isHitGate || isHitStage);
+		//ボスがスタンするのは柱だけなので、壁とは分けて渡す
+		character->SetHitPillar(isHitPillar);
 	}
 
 	//押し出しで確定した位置をモデルに反映する
@@ -433,6 +443,7 @@ void GameManager::Draw()
 
 	//ステージは背景として扱うから紫を重ねる前に描く
 	m_pStage->Draw();
+	m_pillar.Draw();
 
 	//ウィッチタイム中はここまで(ステージ)だけを暗い藍色と紫にする
 	//プレイヤーと敵はこの後に描くので色は変わらない

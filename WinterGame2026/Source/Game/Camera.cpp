@@ -366,12 +366,20 @@ float Camera::CalcStageDistance(const Vector3& dir, float idealDist) const
 	Vector3 idealPos = m_focus - dir * idealDist;
 
 	//注視点からカメラへレイを飛ばし、間に壁があればその手前に置く
+	float limit = idealDist;
 	Vector3 hitPos;
-	if (!StageCollision::CheckCameraRay(m_stageHandle, m_focus, idealPos, hitPos))
+	if (StageCollision::CheckCameraRay(m_stageHandle, m_focus, idealPos, hitPos))
 	{
-		return idealDist;
+		limit = (hitPos - m_focus).Magnitude() - kStageMargin;
 	}
-	return (hitPos - m_focus).Magnitude() - kStageMargin;
+
+	//柱でも画面が隠れないように、一番近くでさえぎられた所に合わせる
+	for (int handle : m_obstacleHandles)
+	{
+		if (!StageCollision::CheckCameraRay(handle, m_focus, idealPos, hitPos)) continue;
+		limit = (std::min)(limit, (hitPos - m_focus).Magnitude() - kStageMargin);
+	}
+	return limit;
 }
 
 void Camera::Apply(const CameraPose& pose)
