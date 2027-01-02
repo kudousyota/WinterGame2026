@@ -85,11 +85,12 @@ void Player::Update()
 		m_hitInvincibleFrame--;
 	}
 
-	//地面にいる間は浮ける権利を戻す
+	//地面にいる間は空中で使う権利を戻す
 	if (IsGround())
 	{
 		m_canAirHover = true;
 		m_canDoubleJump = true;
+		m_canAirDodge = true;
 	}
 
 	//操作を止めている間は、ステートが見る前にボタンの先行入力を捨てる
@@ -291,4 +292,9 @@ void Player::UseAirHover()
 void Player::UseDoubuleJump()
 {
 	m_canDoubleJump = false;
+}
+
+void Player::UseAirDodge()
+{
+	m_canAirDodge = false;
 }

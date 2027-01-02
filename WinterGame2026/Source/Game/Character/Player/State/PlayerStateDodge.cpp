@@ -8,6 +8,12 @@
 
 void PlayerStateDodge::Enter()
 {
+	//空中で出したら権利を使い切る//どのステートから来てもここで使う
+	if (!m_player.IsGround())
+	{
+		m_player.UseAirDodge();
+	}
+
 	//入力方向に回避する。入力がなければ向いている方向に回避する
 	auto input = GetMoveInput();
 	if (input.SqMagnitude() > 0.0f)

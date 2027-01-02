@@ -51,6 +51,11 @@ public:
 	//二段ジャンプの権利を使う
 	void UseDoubuleJump();
 
+	//回避できるか//地上ならいつでも、空中なら権利が残っているときだけ
+	bool CanDodge()const { return IsGround() || m_canAirDodge; }
+	//空中回避の権利を使う
+	void UseAirDodge();
+
 	//ウィケッドウィーブを出す
 	//出した後は状態が変わっても最後まで攻撃を続ける
 	void AddWickedWeave(std::unique_ptr<WickedWeave> weave);
@@ -85,6 +90,7 @@ private:
 	float m_gravityScale = 1.0f;
 	bool m_canAirHover = false;
 	bool m_canDoubleJump = false;
+	bool m_canAirDodge = false;
 	//やられない
 	bool m_isUndying = false;
 	//演出のために操作を止めているか

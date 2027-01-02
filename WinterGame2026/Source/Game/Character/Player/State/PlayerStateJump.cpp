@@ -1,4 +1,5 @@
 ﻿#include "PlayerStateJump.h"
+#include "PlayerStateDodge.h"
 #include "../../../../System/Input.h"
 #include "../../../../DataLoader/DataManager.h"
 
@@ -35,6 +36,16 @@ void PlayerStateJump::Update()
 	if (m_player.IsGround())
 	{
 		ChangeToGroundState();
+		return;
+	}
+
+	//回避ボタンが押されたらDodgeにする//着地するまで1回だけ
+	//空中で回避が終わったら、IdleかWalkが空中なのを見て落下に戻す
+	if (input.IsBuffered("Dodge", param.inputBufferFrame) && m_player.CanDodge())
+	{
+		//回避に使ったので消費する
+		input.ConsumeBuffer("Dodge");
+		ChangeState<PlayerStateDodge>();
 		return;
 	}
 

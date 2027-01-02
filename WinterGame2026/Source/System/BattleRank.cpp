@@ -15,16 +15,20 @@ namespace
 	constexpr const char* kRankTexts[] = { "D", "C", "B", "A", "S", "SS" };
 	static_assert(std::size(kRankTexts) == static_cast<size_t>(BattleRank::Rank::Max), "ランクの数と文字の表が合っていない");
 
-	//1回当てたときの点数
-	constexpr float kHitPoint = 10.0f;
+	//打撃を当てたときの点数//多段ヒットは1段目だけ
+	constexpr float kHitPoint = 30.0f;
+	//多段ヒットの2段目からの点数//回転蹴りなどで上がりすぎないように少なくする
+	constexpr float kMultiHitPoint = 10.0f;
+	//弾を当てたときの点数//連射できるので打撃よりずっと少なくする
+	constexpr float kBulletPoint = 3.0f;
 	//ジャスト回避の点数
 	constexpr float kJustDodgePoint = 50.0f;
 	//被弾したときに残す点数の割合
 	constexpr float kDamagedScoreRate = 0.5f;
 	//最後に点が入ってから減り始めるまでのフレーム
-	constexpr int kGraceFrame = 90;
+	constexpr int kGraceFrame = 150;
 	//猶予が切れてから1フレームに減る点数
-	constexpr float kDecayPerFrame = 2.0f;
+	constexpr float kDecayPerFrame = 0.5f;
 }
 
 const char* BattleRank::ToText(Rank rank)
@@ -49,6 +53,15 @@ void BattleRank::Consume(const std::vector<BattleEvent>& events)
 			{
 				//被弾したら点数を減らす//猶予はそのまま
 				m_score *= kDamagedScoreRate;
+			}
+			//飛び道具は攻撃した側がnullptr//弾のhitIndexはいつも1なので、打撃より先に見分ける
+			else if (!event.attacker)
+			{
+				AddPoint(kBulletPoint);
+			}
+			else if (event.hitIndex >= 2)
+			{
+				AddPoint(kMultiHitPoint);
 			}
 			else
 			{

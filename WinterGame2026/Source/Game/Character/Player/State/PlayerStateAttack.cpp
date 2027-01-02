@@ -133,7 +133,8 @@ void PlayerStateAttack::Update()
 		m_player.GetAnim().SetAnimTimeScale(m_info.animScale);
 	}
 
-	if (input.IsBuffered("Dodge", Param().inputBufferFrame))
+	//空中の攻撃から出す回避も、着地するまで1回だけ
+	if (input.IsBuffered("Dodge", Param().inputBufferFrame) && m_player.CanDodge())
 	{
 		input.ConsumeBuffer("Dodge");
 		ChangeState<PlayerStateDodge>();
